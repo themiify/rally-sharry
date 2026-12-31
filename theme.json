@@ -1,7 +1,7 @@
 {
     "name": "rally",
     "slug": "rally",
-    "version": "1.0.10",
+    "version": "1.1.1",
     "description": "A luxurious makeup & cosmetics theme with pink and white palette, RTL support, and bilingual Arabic/English design.",
     "author": "GoSharry",
     "supports_rtl": true,
@@ -252,7 +252,7 @@
                     "id": "heading_font",
                     "label": "Main Headings Font",
                     "label_ar": "خط العناوين الرئيسية",
-                    "default": "Tajawal",
+                    "default": "Cairo",
                     "options": [
                         {
                             "value": "Cairo",
@@ -301,7 +301,7 @@
                     "id": "body_font",
                     "label": "Content Text",
                     "label_ar": "نص المحتوى",
-                    "default": "Noto Sans Arabic",
+                    "default": "Cairo",
                     "options": [
                         {
                             "value": "Cairo",
@@ -394,82 +394,11 @@
                     "min": 0,
                     "max": 24,
                     "step": 2
-                },
-                {
-                    "type": "select",
-                    "id": "card_shadow",
-                    "label": "Card Shadow",
-                    "label_ar": "ظل البطاقات (Shadow)",
-                    "default": "soft",
-                    "options": [
-                        {
-                            "value": "strong",
-                            "label": "Strong",
-                            "label_ar": "قوي"
-                        },
-                        {
-                            "value": "medium",
-                            "label": "Medium",
-                            "label_ar": "متوسط"
-                        },
-                        {
-                            "value": "soft",
-                            "label": "Light",
-                            "label_ar": "خفيف"
-                        },
-                        {
-                            "value": "none",
-                            "label": "None",
-                            "label_ar": "بدون"
-                        }
-                    ]
                 }
+              
             ]
         },
-        {
-            "name": "Header",
-            "name_ar": "الرأس",
-            "settings": [
-                {
-                    "type": "select",
-                    "id": "header_logo_position",
-                    "label": "Logo Position",
-                    "label_ar": "تحديد عرض اللوجو",
-                    "default": "center",
-                    "options": [
-                        {
-                            "value": "center",
-                            "label": "Logo Center",
-                            "label_ar": "اللوجو في المنتصف"
-                        },
-                        {
-                            "value": "right",
-                            "label": "Logo Right",
-                            "label_ar": "اللوجو يمين"
-                        },
-                        {
-                            "value": "left",
-                            "label": "Logo Left",
-                            "label_ar": "اللوجو يسار"
-                        }
-                    ]
-                },
-                {
-                    "type": "color",
-                    "id": "header_bg",
-                    "label": "Header Background",
-                    "label_ar": "خلفية الهيدر",
-                    "default": "#f8f8f8"
-                },
-                {
-                    "type": "color",
-                    "id": "header_text_color",
-                    "label": "Text and Icons Color",
-                    "label_ar": "لون النصوص والأيقونات",
-                    "default": "#191717"
-                }
-            ]
-        },
+     
         {
             "name": "Appearance",
             "name_ar": "المظهر العام",
@@ -479,14 +408,14 @@
                     "id": "store_name_ar",
                     "label": "Store Name (Arabic)",
                     "label_ar": "اسم المتجر (عربي)",
-                    "default": "جلامور"
+                    "default": "رالي"
                 },
                 {
                     "type": "text",
                     "id": "store_name",
                     "label": "Store Name (English)",
                     "label_ar": "اسم المتجر (انجليزي)",
-                    "default": "Glamour"
+                    "default": "rally"
                 },
                 {
                     "type": "textarea",
@@ -507,38 +436,30 @@
                     "id": "store_logo_dark",
                     "label": "Footer Logo",
                     "label_ar": "شعار الفوتر",
-                    "default": "https://azzrk.dev.gosharry.com/api/theme/media/121/serve?variant=full&token=YDEt0YCkeWin5xmQhJNXOqTsTPDDxnzF"
+                    "default": "https://dev.gosharry.com/storage/tenants/191/media/1785676496_Design.webp"
                 },
                 {
                     "type": "image",
                     "id": "store_logo",
                     "label": "Store Logo",
                     "label_ar": "شعار المتجر",
-                    "default": "https://azzrk.dev.gosharry.com/api/theme/media/121/serve?variant=full&token=YDEt0YCkeWin5xmQhJNXOqTsTPDDxnzF"
+                    "default": "https://dev.gosharry.com/storage/tenants/191/media/1785676496_Design.webp"
                 },
                 {
                     "type": "image",
                     "id": "favicon",
                     "label": "Site Icon (Favicon)",
                     "label_ar": "أيقونة الموقع (Favicon)",
-                    "default": "https://azzrk.dev.gosharry.com/api/theme/media/123/serve?variant=full&token=M2EVVzQurtUZdO99ybAT4xHjRpZUEtRP"
+                    "default": "https://dev.gosharry.com/storage/tenants/191/media/1785676496_Design.webp"
                 },
                 {
                     "type": "image",
                     "id": "loader_logo",
                     "label": "Loading Logo",
                     "label_ar": "شعار التحميل",
-                    "default": "https://azzrk.dev.gosharry.com/api/theme/media/186/serve?variant=full&token=p35ZvNidnwYnlRAvxCow85y1WRSf6D2K"
-                },
-                {
-                    "type": "checkbox",
-                    "id": "hide_logo",
-                    "label": "Hide Logo",
-                    "label_ar": "إخفاء الشعار",
-                    "info": "Use store name as text instead of the logo",
-                    "info_ar": "يعتمد على اسم المتجر نصاً بدلاً من اللوجو",
-                    "default": false
+                    "default": "https://dev.gosharry.com/storage/tenants/191/media/1785676496_Design.webp"
                 }
+              
             ]
         },
         {
@@ -550,42 +471,42 @@
                     "id": "social_instagram",
                     "label": "Instagram",
                     "label_ar": "انستجرام",
-                    "default": ""
+                    "default": " https://www.instagram.com/"
                 },
                 {
                     "type": "url",
                     "id": "social_facebook",
                     "label": "Facebook",
                     "label_ar": "فيسبوك",
-                    "default": ""
+                    "default": " https://www.facebook.com/"
                 },
                 {
                     "type": "url",
                     "id": "social_twitter",
                     "label": "X",
                     "label_ar": "اكس",
-                    "default": ""
+                    "default": " https://twitter.com/"
                 },
                 {
                     "type": "url",
                     "id": "social_tiktok",
                     "label": "TikTok",
                     "label_ar": "تيك توك",
-                    "default": ""
+                    "default": " https://www.tiktok.com/"
                 },
                 {
                     "type": "url",
                     "id": "social_snapchat",
                     "label": "Snapchat",
                     "label_ar": "سناب شات",
-                    "default": ""
+                    "default": " https://www.snapchat.com/"
                 },
                 {
                     "type": "url",
                     "id": "social_youtube",
                     "label": "YouTube",
                     "label_ar": "يوتيوب",
-                    "default": ""
+                    "default": " https://www.youtube.com/"
                 }
             ]
         },
@@ -837,7 +758,7 @@
                     "id": "store_phone",
                     "label": "Phone Number",
                     "label_ar": "رقم الهاتف",
-                    "default": ""
+                    "default": "+966500000000"
                 },
                 {
                     "type": "text",
@@ -851,7 +772,7 @@
                     "id": "store_address",
                     "label": "Address",
                     "label_ar": "العنوان",
-                    "default": ""
+                    "default": " 5 Street, Rally"
                 },
                 {
                     "type": "time-range",
@@ -876,8 +797,8 @@
         {
             "slug": "header",
             "name": {
-                "en": "Header - Glamour",
-                "ar": "الرأس - جلامور"
+                "en": "Header - Rally",
+                "ar": "الرأس - رالي"
             },
             "category": "navigation",
             "template": "sections/header.liquid",
@@ -887,16 +808,6 @@
             ],
             "reusable": false,
             "settings": [
-                {
-                    "type": "image",
-                    "id": "logo",
-                    "label": "Store Logo"
-                },
-                {
-                    "type": "image",
-                    "id": "logo_ar",
-                    "label": "Store Logo (Arabic)"
-                },
                 {
                     "type": "checkbox",
                     "id": "search_enabled",
@@ -914,6 +825,42 @@
                     "id": "sticky",
                     "label": "Sticky Header",
                     "default": true
+                },
+                {
+                    "type": "checkbox",
+                    "id": "is_transparent",
+                    "label": "Transparent Header",
+                    "label_ar": "هيدر شفاف",
+                    "default": true
+                },
+                {
+                    "type": "color",
+                    "id": "header_bg_color",
+                    "label": "Header Background Color",
+                    "label_ar": "لون خلفية الهيدر",
+                    "default": "#ffffff",
+                    "visible_if": "{{ section.settings.is_transparent == false }}"
+                },
+                {
+                    "type": "color",
+                    "id": "header_text_color",
+                    "label": "Header Text & Icons Color",
+                    "label_ar": "لون النصوص والأيقونات",
+                    "default": "#1e293b"
+                },
+                {
+                    "type": "color",
+                    "id": "top_header_bg_color",
+                    "label": "Top Bar Background Color",
+                    "label_ar": "لون خلفية الشريط العلوي",
+                    "default": "#000000"
+                },
+                {
+                    "type": "color",
+                    "id": "top_header_text_color",
+                    "label": "Top Bar Text & Icons Color",
+                    "label_ar": "لون نصوص وأيقونات الشريط العلوي",
+                    "default": "#FFDBAA"
                 },
                 {
                     "type": "checkbox",
@@ -945,6 +892,11 @@
                 "search_enabled": true,
                 "cart_enabled": true,
                 "sticky": true,
+                "is_transparent": true,
+                "header_bg_color": "#ffffff",
+                "header_text_color": "#1e293b",
+                "top_header_bg_color": "#000000",
+                "top_header_text_color": "#FFDBAA",
                 "show_announcement": true,
                 "announcement_text": "Enjoy the best discounts for three days ✨",
                 "announcement_text_ar": "استمتع بأحسن خصومات لمدة ثلاثة ايام ✨",
@@ -1696,11 +1648,12 @@
                     "default": "أكتشفي الان"
                 },
                 {
-                    "type": "url",
+                    "type": "link",
                     "id": "btn_url",
                     "label": "Button URL",
                     "label_ar": "رابط الزر",
-                    "default": "#"
+                    "default": "#",
+                    "default_ar": "#"
                 },
                 {
                     "type": "select",
@@ -2346,11 +2299,12 @@
                     "default": "تسوقي العروض"
                 },
                 {
-                    "type": "url",
+                    "type": "link",
                     "id": "cta_url",
                     "label": "Button URL",
                     "label_ar": "رابط الزر",
-                    "default": "/collections/sale"
+                    "default": "/collections/sale",
+                    "default_ar": "/collections/sale"
                 },
                 {
                     "type": "image",
@@ -2605,10 +2559,11 @@
                     "default": "العودة للرئيسية"
                 },
                 {
-                    "type": "url",
+                    "type": "link",
                     "id": "primary_button_url",
                     "label": "Primary Button URL",
-                    "default": "/"
+                    "default": "/",
+                    "default_ar": "/"
                 },
                 {
                     "type": "text",
@@ -2623,10 +2578,11 @@
                     "default": "تصفح المنتجات"
                 },
                 {
-                    "type": "url",
+                    "type": "link",
                     "id": "secondary_button_url",
                     "label": "Secondary Button URL",
-                    "default": "/search?new=1&sort=created_at-desc"
+                    "default": "/search?new=1&sort=created_at-desc",
+                    "default_ar": "/search?new=1&sort=created_at-desc"
                 },
                 {
                     "type": "image",
@@ -2684,8 +2640,8 @@
                 "en": "Main Banner - Rally",
                 "ar": "بانر رئيسي - رالي"
             },
-            "category": "promotional",
-            "template": "sections/RA_main-banner.liquid",
+            "category": "promotionals",
+            "template": "sections/RA_main-banner",
             "sort_order": 1,
             "reusable": true,
             "settings": [
@@ -2715,51 +2671,59 @@
                     "id": "first_button_text_en",
                     "label": "First Button Text",
                     "label_ar": "نص الزر الأول",
-                    "default": "Cars for sale"
+                    "default": "Cars for sale",
+                    "visible_if": "{{ section.settings.transition_buttons == true }}"
                 },
                 {
                     "type": "text",
                     "id": "first_button_text_ar",
                     "label": "First Button Text (Arabic)",
                     "label_ar": "نص الزر الأول (عربي)",
-                    "default": "سيارات للشراء"
+                    "default": "سيارات للشراء",
+                    "visible_if": "{{ section.settings.transition_buttons == true }}"
                 },
                 {
                     "type": "text",
                     "id": "second_button_text_en",
                     "label": "Second Button Text",
                     "label_ar": "نص الزر الثاني",
-                    "default": "Cars for rent"
+                    "default": "Cars for rent",
+                    "visible_if": "{{ section.settings.transition_buttons == true }}"
                 },
                 {
                     "type": "text",
                     "id": "second_button_text_ar",
                     "label": "Second Button Text (Arabic)",
                     "label_ar": "نص الزر الثاني (عربي)",
-                    "default": "سيارات للايجار"
+                    "default": "سيارات للايجار",
+                    "visible_if": "{{ section.settings.transition_buttons == true }}"
                 },
                 {
-                    "type": "url",
+                    "type": "link",
                     "id": "first_button",
                     "label": "First Button Link",
                     "label_ar": "رابط الزر الأول",
-                    "default": "",
-                    "_note": "matched from promotions-banner.cta_url"
+                    "default": "#",
+                    "default_ar": "#",
+                    "_note": "matched from promotions-banner.cta_url",
+                    "visible_if": "{{ section.settings.transition_buttons == true }}"
                 },
                 {
                     "type": "color",
                     "id": "button_text_colors",
                     "label": "Button Text Color",
                     "label_ar": "لون نص الازرار",
-                    "default": "#ffffff"
+                    "default": "#ffffff",
+                    "visible_if": "{{ section.settings.transition_buttons == true }}"
                 },
                 {
-                    "type": "url",
+                    "type": "link",
                     "id": "second_butto",
                     "label": "Second Button Link",
                     "label_ar": "رابط الزر الثاني",
-                    "default": "",
-                    "_note": "matched from promotions-banner.cta_url"
+                    "default": "#",
+                    "default_ar": "#",
+                    "visible_if": "{{ section.settings.transition_buttons == true }}"
                 },
                 {
                     "type": "repeater",
@@ -2867,11 +2831,12 @@
                             "default": true
                         },
                         {
-                            "type": "url",
+                            "type": "link",
                             "id": "button_url",
                             "label": "Button Link",
                             "label_ar": "رابط الزر",
-                            "default": "",
+                            "default": "#",
+                            "default_ar": "#",
                             "_note": "matched from promotions-banner.cta_url"
                         },
                         {
@@ -2927,9 +2892,9 @@
                 "first_button_text_ar": "سيارات للشراء",
                 "second_button_text_en": "Cars for rent",
                 "second_button_text_ar": "سيارات للايجار",
-                "first_button": "",
+                "first_button": "#",
                 "button_text_colors": "#ffffff",
-                "second_butto": "",
+                "second_butto": "#",
                 "images_collection": [
                     {
                         "main_title_en": "Performance Luxury in Your Hands",
@@ -3013,7 +2978,8 @@
                     "id": "tittle_color",
                     "label": "Main Title Color",
                     "label_ar": "لون العنوان الرئيسي",
-                    "default": "#000000"
+                    "default": "#000000",
+                    "visible_if": "{{ section.settings.switch_color == true }}"
                 },
                 {
                     "type": "text",
@@ -3034,7 +3000,8 @@
                     "id": "description_color",
                     "label": "Description Color",
                     "label_ar": "لون الوصف",
-                    "default": "#000000"
+                    "default": "#000000",
+                    "visible_if": "{{ section.settings.switch_color == true }}"
                 },
                 {
                     "type": "textarea",
@@ -3076,6 +3043,13 @@
             "settings": [
                 {
                     "type": "checkbox",
+                    "id": "switch_color",
+                    "label": "Use Custom Colors",
+                    "label_ar": "استخدام ألوان مخصّصة",
+                    "default": true
+                },
+                {
+                    "type": "checkbox",
                     "id": "margin_switch",
                     "label": "Remove Bottom Margin",
                     "label_ar": "إلغاء المسافة السفلية  ",
@@ -3089,17 +3063,123 @@
                     "default": true
                 },
                 {
+                    "type": "text",
+                    "id": "section_title_en",
+                    "label": "Section Title",
+                    "label_ar": "عنوان القسم",
+                    "default": "Categories"
+                },
+                {
+                    "type": "text",
+                    "id": "section_title_ar",
+                    "label": "Section Title (Arabic)",
+                    "label_ar": "عنوان القسم (عربي)",
+                    "default": "الأقسام"
+                },
+                {
+                    "type": "color",
+                    "id": "section_title_color",
+                    "label": "Section Title Color",
+                    "label_ar": "لون عنوان القسم",
+                    "default": "#000000",
+                    "visible_if": "{{ section.settings.switch_color == true }}"
+                },
+                {
                     "type": "color",
                     "id": "title_color",
                     "label": "Category Title Color",
                     "label_ar": " لون عنوان التصنيف ",
-                    "default": "#000000"
+                    "default": "#000000",
+                    "visible_if": "{{ section.settings.switch_color == true }}"
+                },
+                {
+                    "type": "color",
+                    "id": "border_color",
+                    "label": "Card Border Color",
+                    "label_ar": "لون إطار البطاقة",
+                    "default": "#000000",
+                    "visible_if": "{{ section.settings.switch_color == true }}"
+                },
+                {
+                    "type": "color",
+                    "id": "button_color",
+                    "label": "More Button Text Color",
+                    "label_ar": "لون نص زر المزيد",
+                    "default": "#000000",
+                    "visible_if": "{{ section.settings.switch_color == true }}"
+                },
+                {
+                    "type": "color",
+                    "id": "button_bg_color",
+                    "label": "More Button Background Color",
+                    "label_ar": "لون خلفية زر المزيد",
+                    "default": "#ffffff",
+                    "visible_if": "{{ section.settings.switch_color == true }}"
+                },
+                {
+                    "type": "checkbox",
+                    "id": "show_more_btn",
+                    "label": "Show More Button",
+                    "label_ar": "إظهار زر المزيد",
+                    "default": true
+                },
+                {
+                    "type": "text",
+                    "id": "more_btn_text_en",
+                    "label": "More Button Text",
+                    "label_ar": "نص زر المزيد",
+                    "default": "More",
+                    "visible_if": "{{ section.settings.show_more_btn == true }}"
+                },
+                {
+                    "type": "text",
+                    "id": "more_btn_text_ar",
+                    "label": "More Button Text (Arabic)",
+                    "label_ar": "نص زر المزيد (عربي)",
+                    "default": "المزيد",
+                    "visible_if": "{{ section.settings.show_more_btn == true }}"
+                },
+                {
+                    "type": "link",
+                    "id": "more_btn_url",
+                    "label": "More Button Link",
+                    "label_ar": "رابط زر المزيد",
+                    "default": "",
+                    "visible_if": "{{ section.settings.show_more_btn == true }}"
+                },
+                {
+                    "type": "select",
+                    "id": "categories_source",
+                    "label": "Categories Source",
+                    "label_ar": "مصدر الأقسام",
+                    "default": "manual",
+                    "options": [
+                        {
+                            "value": "manual",
+                            "label": "Manual Entry",
+                            "label_ar": "إدخال يدوي"
+                        },
+                        {
+                            "value": "store",
+                            "label": "Store Categories",
+                            "label_ar": "أقسام المتجر"
+                        }
+                    ]
+                },
+                {
+                    "type": "category_picker",
+                    "id": "categories",
+                    "label": "Categories",
+                    "label_ar": "الاقسام",
+                    "multiple": true,
+                    "visible_if": "{{ section.settings.categories_source == 'store' }}"
                 },
                 {
                     "type": "repeater",
                     "id": "all_categories",
                     "label": "Categories List",
                     "label_ar": "قائمة التصنيفات",
+                    "visible_if": "{{ section.settings.categories_source == 'manual' }}",
                     "default": [
                         {
                             "categ_img": "https://cdn.salla.sa/form-builder/G5LJ3Vc4gxCwlKpqRgAxC1rcfLF6HEKLU1BM8Ei8.png",
@@ -3161,20 +3241,31 @@
                             "default": ""
                         },
                         {
-                            "type": "url",
+                            "type": "link",
                             "id": "categ_url",
                             "label": "Link",
                             "label_ar": "الرابط",
-                            "default": "",
-                            "_note": "matched from promotions-banner.cta_url"
+                            "default": ""
                         }
                     ]
                 }
             ],
             "defaults": {
+                "switch_color": true,
                 "margin_switch": false,
                 "slider_option": true,
+                "section_title_en": "Categories",
+                "section_title_ar": "الأقسام",
+                "section_title_color": "#000000",
                 "title_color": "#000000",
+                "border_color": "#000000",
+                "button_color": "#000000",
+                "button_bg_color": "#ffffff",
+                "show_more_btn": true,
+                "more_btn_text_en": "More",
+                "more_btn_text_ar": "المزيد",
+                "more_btn_url": "",
+                "categories_source": "manual",
                 "all_categories": [
                     {
                         "categ_img": "https://cdn.salla.sa/form-builder/G5LJ3Vc4gxCwlKpqRgAxC1rcfLF6HEKLU1BM8Ei8.png",
@@ -3267,35 +3358,41 @@
                     "id": "btn_txt_en",
                     "label": "Button Text",
                     "label_ar": "نــص الــزر",
-                    "default": "more"
+                    "default": "more",
+                    "visible_if": "{{ section.settings.is_btn == true }}"
                 },
                 {
                     "type": "text",
                     "id": "btn_txt_ar",
                     "label": "Button Text (Arabic)",
                     "label_ar": "نــص الــزر (عربي)",
-                    "default": "المزيد"
+                    "default": "المزيد",
+                    "visible_if": "{{ section.settings.is_btn == true }}"
                 },
                 {
                     "type": "color",
                     "id": "btn_bg",
                     "label": "Button Background Color",
                     "label_ar": " لـون خلفية الزر ",
-                    "default": "#ffffff"
+                    "default": "#ffffff",
+                    "visible_if": "{{ section.settings.is_btn == true }}"
                 },
                 {
                     "type": "color",
                     "id": "btn_color",
                     "label": "Button Text Color",
                     "label_ar": "لون نص الزر",
-                    "default": "#000000"
+                    "default": "#000000",
+                    "visible_if": "{{ section.settings.is_btn == true }}"
                 },
                 {
-                    "type": "url",
+                    "type": "link",
                     "id": "btn_url",
                     "label": "Button Link",
                     "label_ar": "رابــط الــزر",
-                    "default": "",
+                    "default": "#",
+                    "default_ar": "#",
+                    "visible_if": "{{ section.settings.is_btn == true }}",
                     "_note": "matched from promotions-banner.cta_url"
                 },
                 {
@@ -3349,14 +3446,16 @@
                             "id": "card_img",
                             "label": "Background Image",
                             "label_ar": " صورة الخلفية",
-                            "default": null
+                            "default": null,
+                            "visible_if": "{{ item.add_video_instead_of_image == false }}"
                         },
                         {
                             "type": "url",
                             "id": "add_video_url",
                             "label": "Video Link",
                             "label_ar": "رابــط الــفــيــديــو",
-                            "default": ""
+                            "default": "",
+                            "visible_if": "{{ item.add_video_instead_of_image == true }}"
                         },
                         {
                             "type": "text",
@@ -3373,17 +3472,22 @@
                             "default": ""
                         },
                         {
-                            "type": "url",
+                            "type": "link",
                             "id": "btn_url",
                             "label": "Link",
                             "label_ar": "الرابط  ",
-                            "default": "",
+                            "default": "#",
+                            "default_ar": "#",
                             "_note": "matched from promotions-banner.cta_url"
                         }
                     ]
                 }
             ],
             "defaults": {
+                "offers_title_en": "Offers & Discounts",
+                "offers_title_ar": "عروض و خصومات",
+                "offers_title_color": "#111827",
+                "content_type": "products",
                 "is_switch": false,
                 "margin_switch": false,
                 "reverse_scroll_direction": true,
@@ -4459,10 +4563,70 @@
             "settings": [
                 {
                     "type": "checkbox",
-                    "id": "is_switch",
-                    "label": "Switch Content Position",
-                    "label_ar": " تــبــديــل المـحـتـــوى",
+                    "id": "margin_switch",
+                    "label": "Remove Bottom Margin",
+                    "label_ar": "إلغاء المسافة السفلية",
                     "default": false
+                },
+                {
+                    "type": "text",
+                    "id": "offers_title_en",
+                    "label": "Products Section Title",
+                    "label_ar": "عنوان قسم المنتجات",
+                    "default": "Offers & Discounts"
+                },
+                {
+                    "type": "text",
+                    "id": "offers_title_ar",
+                    "label": "Products Section Title (Arabic)",
+                    "label_ar": "عنوان قسم المنتجات (عربي)",
+                    "default": "عروض و خصومات"
+                },
+                {
+                    "type": "color",
+                    "id": "offers_title_color",
+                    "label": "Products Section Title Color",
+                    "label_ar": "لون عنوان قسم المنتجات",
+                    "default": "#111827"
+                },
+                {
+                    "type": "select",
+                    "id": "content_type",
+                    "label": "Content Type",
+                    "label_ar": "نوع المحتوى",
+                    "default": "products",
+                    "options": [
+                        {
+                            "value": "products",
+                            "label": "Products",
+                            "label_ar": "منتجات"
+                        },
+                        {
+                            "value": "services",
+                            "label": "Services",
+                            "label_ar": "خدمات"
+                        }
+                    ]
+                },
+                {
+                    "type": "product",
+                    "id": "products_collection",
+                    "label": "Products Collection",
+                    "label_ar": "مجموعة المنتجات (اختر المنتجات من القائمة)",
+                    "multiple": true,
+                    "resolved": true,
+                    "default": [],
+                    "visible_if": "{{ section.settings.content_type == 'products' }}"
+                },
+                {
+                    "type": "service_picker",
+                    "id": "services_collection",
+                    "label": "Select Services",
+                    "label_ar": "اختر الخدمات",
+                    "multiple": true,
+                    "resolved": true,
+                    "default": [],
+                    "visible_if": "{{ section.settings.content_type == 'services' }}"
                 },
                 {
                     "type": "checkbox",
@@ -4473,9 +4637,9 @@
                 },
                 {
                     "type": "checkbox",
-                    "id": "margin_switch",
-                    "label": "Remove Bottom Margin",
-                    "label_ar": "إلغاء المسافة السفلية  ",
+                    "id": "is_switch",
+                    "label": "Switch Content Position",
+                    "label_ar": "تبديل المحتوى",
                     "default": false
                 },
                 {
@@ -4490,14 +4654,16 @@
                     "id": "bg_image",
                     "label": "Background Image",
                     "label_ar": "صورة الخلفية",
-                    "default": "https://cdn.salla.sa/form-builder/2CCCLeQH8UsMj1nZGEmbx4sbQ2mXd1TJUR6cUYRm.png"
+                    "default": "https://cdn.salla.sa/form-builder/2CCCLeQH8UsMj1nZGEmbx4sbQ2mXd1TJUR6cUYRm.png",
+                    "visible_if": "{{ section.settings.bg_image_switch == true }}"
                 },
                 {
                     "type": "url",
                     "id": "video_link",
                     "label": "Background Video Link",
                     "label_ar": "رابط الفيديو الخلفي",
-                    "default": "https://files.catbox.moe/3xlvx9.mp4"
+                    "default": "https://files.catbox.moe/dyf5gz.mp4",
+                    "visible_if": "{{ section.settings.bg_image_switch == false }}"
                 },
                 {
                     "type": "text",
@@ -4525,7 +4691,7 @@
                     "id": "limited_offers",
                     "label": "Offer Expiration Date",
                     "label_ar": "تاريخ انتهاء العرض",
-                    "default": "2026-12-31T23:59"
+                    "default": "2026-12-31"
                 },
                 {
                     "type": "checkbox",
@@ -4535,63 +4701,64 @@
                     "default": true
                 },
                 {
-                    "type": "url",
-                    "id": "button_url",
+                    "type": "link",
+                    "id": "btnUrl",
                     "label": "Button Link",
-                    "label_ar": "وجهة الزر",
-                    "default": "#"
+                    "label_ar": "رابط الزر",
+                    "default": "#",
+                    "default_ar": "#",
+                    "visible_if": "{{ section.settings.is_button == true }}"
                 },
                 {
                     "type": "text",
                     "id": "button_text_en",
                     "label": "Button Text",
                     "label_ar": "نص الزر",
-                    "default": "See Offers"
+                    "default": "See Offers",
+                    "visible_if": "{{ section.settings.is_button == true }}"
                 },
                 {
                     "type": "text",
                     "id": "button_text_ar",
                     "label": "Button Text (Arabic)",
                     "label_ar": "نص الزر (عربي)",
-                    "default": "شاهد العروض"
+                    "default": "شاهد العروض",
+                    "visible_if": "{{ section.settings.is_button == true }}"
                 },
                 {
                     "type": "color",
                     "id": "button_text_color",
                     "label": "Button Text Color",
                     "label_ar": "لون نص الزر",
-                    "default": "#000000"
+                    "default": "#000000",
+                    "visible_if": "{{ section.settings.is_button == true }}"
                 },
                 {
                     "type": "color",
                     "id": "button_bg_color",
                     "label": "Button Background Color",
                     "label_ar": "لون خلفية الزر",
-                    "default": "#ffffff"
-                },
-                {
-                    "type": "product",
-                    "id": "products_collection",
-                    "label": "Products Collection",
-                    "label_ar": "مجموعة المنتجات (اختر المنتجات من القائمة)",
-                    "multiple": true,
-                    "resolved": true,
-                    "default": []
+                    "default": "#ffffff",
+                    "visible_if": "{{ section.settings.is_button == true }}"
                 }
             ],
             "defaults": {
+                "offers_title_en": "Offers & Discounts",
+                "offers_title_ar": "عروض و خصومات",
+                "offers_title_color": "#111827",
+                "content_type": "products",
                 "is_switch": false,
                 "is_autoplay": true,
                 "margin_switch": false,
                 "bg_image_switch": true,
                 "bg_image": "https://cdn.salla.sa/form-builder/2CCCLeQH8UsMj1nZGEmbx4sbQ2mXd1TJUR6cUYRm.png",
-                "video_link": "https://files.catbox.moe/3xlvx9.mp4",
+                "video_link": "https://files.catbox.moe/dyf5gz.mp4",
                 "main_title_en": "Don't miss the offers and discounts",
                 "main_title_ar": "اغتنم العروض قبل ما يفوتك",
                 "main_title_color": "#ffffff",
-                "limited_offers": "2026-12-31T23:59",
+                "limited_offers": "2026-12-31",
                 "is_button": true,
-                "button_url": "#",
+                "btnUrl": "#",
                 "button_text_en": "See Offers",
                 "button_text_ar": "شاهد العروض",
                 "button_text_color": "#000000",
@@ -4671,10 +4838,65 @@
             "settings": [
                 {
                     "type": "checkbox",
+                    "id": "switch_color",
+                    "label": "Use Custom Colors",
+                    "label_ar": "استخدام ألوان مخصّصة",
+                    "default": true
+                },
+                {
+                    "type": "checkbox",
                     "id": "margin_switch",
                     "label": "Remove Bottom Margin",
                     "label_ar": "إلغاء المسافة السفلية  ",
                     "default": false
+                },
+                {
+                    "type": "color",
+                    "id": "tab_color",
+                    "label": "Tab Text Color",
+                    "label_ar": "لون نص التبويب",
+                    "default": "#000000",
+                    "visible_if": "{{ section.settings.switch_color == true }}"
+                },
+                {
+                    "type": "color",
+                    "id": "tab_active_color",
+                    "label": "Active Tab Color",
+                    "label_ar": "لون التبويب النشط",
+                    "default": "#000000",
+                    "visible_if": "{{ section.settings.switch_color == true }}"
+                },
+                {
+                    "type": "color",
+                    "id": "product_title_color",
+                    "label": "Product Title Color",
+                    "label_ar": "لون اسم المنتج",
+                    "default": "#000000",
+                    "visible_if": "{{ section.settings.switch_color == true }}"
+                },
+                {
+                    "type": "color",
+                    "id": "product_desc_color",
+                    "label": "Product Description Color",
+                    "label_ar": "لون وصف المنتج",
+                    "default": "#000000",
+                    "visible_if": "{{ section.settings.switch_color == true }}"
+                },
+                {
+                    "type": "color",
+                    "id": "price_color",
+                    "label": "Price Color",
+                    "label_ar": "لون السعر",
+                    "default": "#000000",
+                    "visible_if": "{{ section.settings.switch_color == true }}"
+                },
+                {
+                    "type": "color",
+                    "id": "cart_btn_color",
+                    "label": "Add to Cart Icon Color",
+                    "label_ar": "لون أيقونة السلة",
+                    "default": "#000000",
+                    "visible_if": "{{ section.settings.switch_color == true }}"
                 },
                 {
                     "type": "category_picker",
@@ -4686,7 +4908,14 @@
                 }
             ],
             "defaults": {
+                "switch_color": true,
                 "margin_switch": false,
+                "tab_color": "#000000",
+                "tab_active_color": "#000000",
+                "product_title_color": "#000000",
+                "product_desc_color": "#000000",
+                "price_color": "#000000",
+                "cart_btn_color": "#000000",
                 "all_category_fix": []
             },
             "preview": "https://cdn.salla.sa/form-builder/OgDNqmZoxTuUkH2GrlPlpVSaIF7igEAhNxNAX6a7.png"

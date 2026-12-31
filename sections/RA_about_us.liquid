@@ -1,5 +1,4 @@
 
-<link rel="stylesheet" href="{{ 'RA_about_us.css' | asset_url }}">
 
 {% assign c = section.settings %}
 
@@ -13,23 +12,31 @@
 
 {% assign words = discription | split: ' ' %}
 
+{% if c.switch_color %}
+  {% assign title_color = c.tittle_color | default: 'var(--gl-heading)' %}
+  {% assign desc_color = c.description_color | default: 'var(--gl-heading)' %}
+{% else %}
+  {% assign title_color = 'var(--gl-heading)' %}
+  {% assign desc_color = 'var(--gl-heading)' %}
+{% endif %}
+
 <section data-ra-section="about-us" class="sfa-about-us sf-{{ section.id }} {% if c.margin_switch %}sfa-about-us--no-margin{% endif %}" style="{% if c.margin_switch %}margin-bottom: 0px !important;{% else %}margin-bottom: 30px !important;{% endif %}">
   <div class="sfa__container gl-container">
     <div class="sfa__title-wrap">
-      <h2 class="sfa__title" style="color: {{ c.tittle_color | default: '#000000' }};">
+      <h2 class="sfa__title" style="color: {{ title_color }};">
         {{ main_tittle }}
       </h2>
     </div>
 
     <div class="sfa__content fade-container">
       <p class="sfa__paragraph">
-        <span class="sfa__first-words" style="color: {{ c.description_color | default: '#000000' }};">
+        <span class="sfa__first-words" style="color: {{ desc_color }};">
           {{ words[0] }} {{ words[1] }}
         </span>
         {% for word in words %}
           {% if forloop.index > 2 %}
             {% assign delay = forloop.index0 | minus: 2 | times: 120 %}
-            <span class="fade-word sfa__word" style="color: {{ c.description_color | default: '#000000' }}; --word-delay: {{ delay }}ms;">
+            <span class="fade-word sfa__word" style="color: {{ desc_color }}; --word-delay: {{ delay }}ms;">
               {{ word }}&nbsp;
             </span>
           {% endif %}

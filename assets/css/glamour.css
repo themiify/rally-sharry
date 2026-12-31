@@ -53,7 +53,7 @@ body {
   font-family: var(--gl-font-body);
   background: var(--gl-bg);
   line-height: 1.6;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -4459,15 +4459,24 @@ background: linear-gradient(
   width: max-content;
   display: flex;
   flex-direction: row;
+  animation: announcement-marquee 24s linear infinite;
+  will-change: transform;
+}
+
+.gl-announcement-track {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  flex-shrink: 0;
 }
 
 .gl-announcement-content {
   display: flex;
   align-items: center;
-  animation: announcement-marquee 9s linear infinite;
+  flex-shrink: 0;
 }
 
-.gl-announcement:hover .gl-announcement-content {
+.gl-announcement:hover .gl-announcement-wrapper {
   animation-play-state: paused;
 }
 
@@ -4482,11 +4491,11 @@ background: linear-gradient(
 
 @keyframes announcement-marquee {
   0% {
-    transform: translateX(200%);
+    transform: translateX(0);
   }
 
   100% {
-    transform: translateX(100%);
+    transform: translateX(50%);
   }
 }
 

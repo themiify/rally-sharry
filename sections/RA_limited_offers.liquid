@@ -5,44 +5,173 @@
 {% if request.is_rtl %}
   {% assign title_text = c.main_title_ar | default: c.main_title_en %}
   {% assign btn_text = c.button_text_ar | default: c.button_text_en %}
+  {% assign offers_title = c.offers_title_ar | default: c.offers_title_en | default: 'عروض و خصومات' %}
 {% else %}
   {% assign title_text = c.main_title_en | default: c.main_title_ar %}
   {% assign btn_text = c.button_text_en | default: c.button_text_ar %}
+  {% assign offers_title = c.offers_title_en | default: c.offers_title_ar | default: 'Offers & Discounts' %}
 {% endif %}
 
 {% assign bg_image_url = c.bg_image | default: 'https://cdn.salla.sa/form-builder/2CCCLeQH8UsMj1nZGEmbx4sbQ2mXd1TJUR6cUYRm.png' %}
-{% assign video_url = c.video_link | default: 'https://files.catbox.moe/3xlvx9.mp4' %}
-{% assign end_date = c.limited_offers | default: '2026-12-31T23:59' %}
+{% assign video_url = c.video_link | default: 'https://files.catbox.moe/dyf5gz.mp4' %}
+{% assign end_date = c.limited_offers | default: '2026-12-31' %}
 
-<section data-ra-section="limited-offers" class="ralo-limited-offers ralo-{{ section.id }} gl-container {% if c.margin_switch %}ralo-limited-offers--no-margin{% endif %}"
+<section data-ra-section="limited-offers" class="ralo-limited-offers ralo-{{ section.id }} {% if c.margin_switch %}ralo-limited-offers--no-margin{% endif %}"
          style="{% if c.margin_switch %}margin-bottom: 0px !important;{% else %}margin-bottom: 30px !important;{% endif %}">
   
   <div class="ralo__wrapper {% if c.is_switch %}ralo__wrapper--reverse{% endif %}">
     
     <!-- Products Slider Side -->
     <div class="ralo__products-col">
-      <div class="swiper ralo-swiper">
-        <div class="swiper-wrapper">
-          {% assign resolved_products = section.resolved.products_collection %}
-          {% if resolved_products == blank or resolved_products.size == 0 %}
-            {% assign resolved_products = c.products_collection %}
-          {% endif %}
-          {% if resolved_products != blank and resolved_products.size > 0 %}
-            {% for prod in resolved_products %}
-              <div class="swiper-slide ralo__slide" style="--ra-idx: {{ forloop.index0 }};">
-                {% include 'product-card', product_card_item: prod %}
-              </div>
-            {% endfor %}
-          {% else %}
-            <!-- Demo Product Cards when no specific products selected -->
-            {% for i in (1..4) %}
-              <div class="swiper-slide ralo__slide" style="--ra-idx: {{ forloop.index0 }};">
-                {% include 'product-card' %}
-              </div>
-            {% endfor %}
-          {% endif %}
+      {% if offers_title != blank %}
+        <div class="ralo__section-head">
+          <span class="ralo__section-head-title" style="color: {{ c.offers_title_color | default: '#111827' }};">{{ offers_title }}</span>
+          <span class="ralo__section-head-line" style="background-color: {{ c.offers_title_color | default: '#111827' }};" aria-hidden="true"></span>
         </div>
-      </div>
+      {% endif %}
+      {% assign content_type = c.content_type | default: 'products' %}
+      {% assign show_empty_state = false %}
+      {% if content_type == 'services' %}
+        {% assign resolved_services = section.resolved.services_collection %}
+        {% if resolved_services == blank or resolved_services.size == 0 %}
+          {% assign resolved_services = c.services_collection %}
+        {% endif %}
+
+        {% if resolved_services != blank and resolved_services.size > 0 %}
+          <div class="swiper ralo-swiper">
+            <div class="swiper-wrapper">
+              {% for srv in resolved_services %}
+                {% assign srv_name = srv.name | default: '' %}
+                {% assign srv_image = srv.image.url | default: srv.image | default: srv.thumbnail | default: srv.featured_image %}
+                {% assign srv_desc = srv.excerpt | default: srv.short_description | default: srv.description | strip_html | strip %}
+                {% assign srv_price = srv.formatted_price | default: srv.price %}
+                {% assign srv_url = srv.url | default: '/services' %}
+                <div class="swiper-slide ralo__slide ralo__service-slide" style="--ra-idx: {{ forloop.index0 }};">
+                  <div class="gl-product-card gl-product-card-custom gl-product-card-vertical-custom ralo__service-card">
+                    <div class="gl-product-card-image ralo__service-image">
+                      <a href="{{ srv_url }}">
+                        {% if srv_image != blank %}
+                          <img src="{{ srv_image }}" alt="{{ srv_name | strip_html | escape }}" loading="lazy">
+                        {% else %}
+                          <div class="gl-product-placeholder ralo__service-placeholder"></div>
+                        {% endif %}
+                      </a>
+                    </div>
+                    <div class="gl-product-card-body ralo__service-body">
+                      <h3 class="gl-product-card-title ralo__service-title">
+                        <a href="{{ srv_url }}">{{ srv_name }}</a>
+                      </h3>
+                      <p class="gl-product-card-short-desc ralo__service-desc">{{ srv_desc }}</p>
+                      <div class="gl-product-card-price ralo__service-price">
+                        {% if srv_price != blank %}
+                          <span class="current">{{ srv_price }}</span>
+                        {% endif %}
+                      </div>
+                      <div class="gl-product-card-action ralo__service-action">
+                        <a href="{{ srv_url }}" class="gl-product-card-btn">
+                          <span>{% if request.is_rtl %}احصل الان{% else %}View Service{% endif %}</span>
+                          <i class="sicon-arrow-left"></i>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              {% endfor %}
+            </div>
+          </div>
+        {% else %}
+          {% assign show_empty_state = true %}
+          <div class="ralo__empty">
+            <h3 class="ralo__empty-title">
+              {% if request.is_rtl %}
+                لم يتم اختيار خدمات بعد
+              {% else %}
+                No services selected yet
+              {% endif %}
+            </h3>
+            <p class="ralo__empty-text">
+              {% if request.is_rtl %}
+                اختر الخدمات من إعدادات التخصيص لعرضها في هذا القسم
+              {% else %}
+                Select services from the customization settings to display them here
+              {% endif %}
+            </p>
+          </div>
+        {% endif %}
+      {% else %}
+        {% assign resolved_products = section.resolved.products_collection %}
+        {% if resolved_products == blank or resolved_products.size == 0 %}
+          {% assign resolved_products = c.products_collection %}
+        {% endif %}
+        {% if resolved_products != blank and resolved_products.size > 0 %}
+          <div class="swiper ralo-swiper">
+            <div class="swiper-wrapper">
+              {% for prod in resolved_products %}
+                <div class="swiper-slide ralo__slide" style="--ra-idx: {{ forloop.index0 }};">
+                  {% include 'product-card', product_card_item: prod %}
+                </div>
+              {% endfor %}
+            </div>
+          </div>
+        {% else %}
+          {% assign show_empty_state = true %}
+          <div class="ralo__empty">
+            <h3 class="ralo__empty-title">
+              {% if request.is_rtl %}
+                لم يتم اختيار منتجات بعد
+              {% else %}
+                No products selected yet
+              {% endif %}
+            </h3>
+            <p class="ralo__empty-text">
+              {% if request.is_rtl %}
+                اختر المنتجات من إعدادات التخصيص لعرضها في هذا القسم
+              {% else %}
+                Select products from the customization settings to display them here
+              {% endif %}
+            </p>
+          </div>
+        {% endif %}
+      {% endif %}
+      {% if show_empty_state %}
+        <style>
+          .ralo-{{ section.id }} .ralo__empty {
+            width: 100%;
+            height: 100%;
+            min-height: 320px;
+            box-sizing: border-box;
+            border: 1.5px dashed #cbd5e1;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 32px 24px;
+            text-align: center;
+          }
+          @media (min-width: 768px) {
+            .ralo-{{ section.id }} .ralo__empty {
+              min-height: 380px;
+            }
+          }
+          .ralo-{{ section.id }} .ralo__empty-title {
+            margin: 0;
+            font-size: 17px;
+            font-weight: 700;
+            color: #0f172a;
+          }
+          .ralo-{{ section.id }} .ralo__empty-text {
+            margin: 0;
+            font-size: 14px;
+            font-weight: 400;
+            line-height: 1.6;
+            color: #64748b;
+            max-width: 280px;
+          }
+        </style>
+      {% endif %}
     </div>
 
     <!-- Countdown & Content Media Side -->
@@ -72,28 +201,39 @@
         <div class="ralo__countdown" data-end-date="{{ end_date }}">
           <div class="ralo__count-item" style="--ra-idx: 0;">
             <div class="ralo__count-val count-days">00</div>
-            <div class="ralo__count-lbl">أيام</div>
+            <div class="ralo__count-lbl">{% if request.is_rtl %}يوم{% else %}Day{% endif %}</div>
           </div>
+          <div class="ralo__count-sep" aria-hidden="true">:</div>
           <div class="ralo__count-item" style="--ra-idx: 1;">
             <div class="ralo__count-val count-hours">00</div>
-            <div class="ralo__count-lbl">ساعات</div>
+            <div class="ralo__count-lbl">{% if request.is_rtl %}ساعة{% else %}Hour{% endif %}</div>
           </div>
+          <div class="ralo__count-sep" aria-hidden="true">:</div>
           <div class="ralo__count-item" style="--ra-idx: 2;">
             <div class="ralo__count-val count-mins">00</div>
-            <div class="ralo__count-lbl">دقائق</div>
+            <div class="ralo__count-lbl">{% if request.is_rtl %}دقيقة{% else %}Min{% endif %}</div>
           </div>
+          <div class="ralo__count-sep" aria-hidden="true">:</div>
           <div class="ralo__count-item" style="--ra-idx: 3;">
             <div class="ralo__count-val count-secs">00</div>
-            <div class="ralo__count-lbl">ثواني</div>
+            <div class="ralo__count-lbl">{% if request.is_rtl %}ثانية{% else %}Sec{% endif %}</div>
           </div>
         </div>
 
         {% if c.is_button %}
-          <a href="{{ c.button_url | default: '#' }}"
+          <a href="{{ c.btnUrl | default: c.button_url | default: '#' }}"
              class="ralo__btn"
              style="color: {{ c.button_text_color | default: '#000000' }}; background-color: {{ c.button_bg_color | default: '#ffffff' }};">
             <span>{{ btn_text | default: 'شاهد العروض' }}</span>
-            <i class="sicon-arrow-left"></i>
+            <svg class="ralo__btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              {% if request.is_rtl %}
+                <path d="M19 12H5"/>
+                <path d="m12 19-7-7 7-7"/>
+              {% else %}
+                <path d="M5 12h14"/>
+                <path d="m12 5 7 7-7 7"/>
+              {% endif %}
+            </svg>
           </a>
         {% endif %}
       </div>
@@ -136,8 +276,19 @@
     // Initialize Countdown Timer
     const countdownEl = sectionEl.querySelector('.ralo__countdown');
     if (countdownEl) {
-      const endDateStr = countdownEl.getAttribute('data-end-date');
-      const targetDate = new Date(endDateStr).getTime();
+      const endDateStr = (countdownEl.getAttribute('data-end-date') || '').trim();
+      let targetDate = NaN;
+      const dateOnlyMatch = endDateStr.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})$/);
+      if (dateOnlyMatch) {
+        targetDate = new Date(
+          parseInt(dateOnlyMatch[1], 10),
+          parseInt(dateOnlyMatch[2], 10) - 1,
+          parseInt(dateOnlyMatch[3], 10),
+          23, 59, 59
+        ).getTime();
+      } else if (endDateStr) {
+        targetDate = new Date(endDateStr.replace(' ', 'T')).getTime();
+      }
 
       const daysVal = countdownEl.querySelector('.count-days');
       const hoursVal = countdownEl.querySelector('.count-hours');
@@ -146,7 +297,7 @@
 
       function updateTimer() {
         const now = new Date().getTime();
-        const diff = targetDate - now;
+        const diff = isNaN(targetDate) ? 0 : targetDate - now;
 
         if (diff <= 0) {
           if (daysVal) daysVal.textContent = '00';

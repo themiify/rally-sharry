@@ -23,16 +23,20 @@
 {% if show_announcement and section.settings.announcement_text != blank %}
 <div class="gl-announcement" dir="rtl">
   <div class="gl-announcement-wrapper">
-    {% assign repeat = 12 %}
-    {% for i in (1..repeat) %}
-      <div class="gl-announcement-content">
-        <span class="gl-announcement-text">
-          {% if is_rtl %}
-            {{ section.settings.announcement_text_ar }}
-          {% else %}
-            {{ section.settings.announcement_text }}
-          {% endif %}
-        </span>
+    {% assign repeat = 10 %}
+    {% for group in (1..2) %}
+      <div class="gl-announcement-track">
+        {% for i in (1..repeat) %}
+          <div class="gl-announcement-content">
+            <span class="gl-announcement-text">
+              {% if is_rtl %}
+                {{ section.settings.announcement_text_ar | default: section.settings.announcement_text }}
+              {% else %}
+                {{ section.settings.announcement_text | default: section.settings.announcement_text_ar }}
+              {% endif %}
+            </span>
+          </div>
+        {% endfor %}
       </div>
     {% endfor %}
   </div>
@@ -40,27 +44,44 @@
 {% endif %}
 
 
-<div class="top-header">
+{% assign top_header_bg = section.settings.top_header_bg_color | default: '#000000' %}
+{% assign top_header_text = section.settings.top_header_text_color | default: '#FFDBAA' %}
+<div class="top-header" style="--ra-top-bg: {{ top_header_bg }}; --ra-top-text: {{ top_header_text }};">
+  <style>
+    .top-header {
+      background-color: var(--ra-top-bg, #000000) !important;
+      color: var(--ra-top-text, #FFDBAA) !important;
+    }
+    .top-header .contact-info,
+    .top-header .contact-info a,
+    .top-header .contact-info span,
+    .top-header .gl-lang-dropdown-toggle {
+      color: var(--ra-top-text, #FFDBAA) !important;
+    }
+    .top-header .gl-lang-dropdown-toggle {
+      border-color: var(--ra-top-text, #FFDBAA) !important;
+    }
+  </style>
   <div class="gl-container top-header-inner">
     <div class="contact-info">
       <span>
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M4.36675 15.1667C5.12008 15.1667 5.91341 14.9867 6.73341 14.64C7.53341 14.3 8.34008 13.8334 9.12675 13.2667C9.90675 12.6934 10.6601 12.0534 11.3734 11.3534C12.0801 10.64 12.7201 9.88671 13.2867 9.11337C13.8601 8.31337 14.3201 7.51337 14.6467 6.74004C14.9934 5.91337 15.1667 5.11337 15.1667 4.36004C15.1667 3.84004 15.0734 3.34671 14.8934 2.88671C14.7067 2.41337 14.4067 1.97337 14.0001 1.59337C13.4867 1.08671 12.9001 0.833374 12.2734 0.833374C12.0134 0.833374 11.7467 0.893374 11.5201 1.00004C11.2601 1.12004 11.0401 1.30004 10.8801 1.54004L9.33341 3.72004C9.19341 3.91337 9.08675 4.10004 9.01341 4.28671C8.92675 4.48671 8.88008 4.68671 8.88008 4.88004C8.88008 5.13337 8.95341 5.38004 9.09341 5.61337C9.19341 5.79337 9.34675 5.98671 9.54008 6.18004L9.99341 6.65337C9.98675 6.67337 9.98008 6.68671 9.97341 6.70004C9.89341 6.84004 9.73341 7.08004 9.42675 7.44004C9.10008 7.81337 8.79341 8.15337 8.48675 8.46671C8.09341 8.85337 7.76675 9.16004 7.46008 9.41337C7.08008 9.73337 6.83341 9.89337 6.68675 9.96671L6.70008 10L6.21341 9.52004C6.00675 9.31337 5.80675 9.16004 5.61341 9.06004C5.24675 8.83337 4.78008 8.79337 4.31341 8.98671C4.14008 9.06004 3.95341 9.16004 3.75341 9.30004L1.54008 10.8734C1.29341 11.04 1.11341 11.2534 1.00675 11.5067C0.906748 11.76 0.860082 11.9934 0.860082 12.2267C0.860082 12.5467 0.933414 12.8667 1.07341 13.1667C1.21342 13.4667 1.38675 13.7267 1.60675 13.9667C1.98675 14.3867 2.40008 14.6867 2.88008 14.88C3.34008 15.0667 3.84008 15.1667 4.36675 15.1667ZM12.2734 1.83337C12.6401 1.83337 12.9801 1.99337 13.3067 2.31337C13.6134 2.60004 13.8267 2.91337 13.9601 3.25337C14.1001 3.60004 14.1667 3.96671 14.1667 4.36004C14.1667 4.98004 14.0201 5.65337 13.7267 6.34671C13.4267 7.05337 13.0067 7.78671 12.4734 8.52004C11.9401 9.25337 11.3334 9.96671 10.6667 10.64C10.0001 11.3 9.28008 11.9134 8.54008 12.4534C7.82008 12.98 7.08008 13.4067 6.34675 13.7134C5.20675 14.2 4.14008 14.3134 3.26008 13.9467C2.92008 13.8067 2.62008 13.5934 2.34675 13.2867C2.19341 13.12 2.07341 12.94 1.97341 12.7267C1.89341 12.56 1.85341 12.3867 1.85341 12.2134C1.85341 12.1067 1.87341 12 1.92675 11.88C1.94675 11.84 1.98675 11.7667 2.11341 11.68L4.32675 10.1067C4.46008 10.0134 4.58008 9.94671 4.69341 9.90004C4.84008 9.84004 4.90008 9.78004 5.12675 9.92004C5.26008 9.98671 5.38008 10.0867 5.51341 10.22L6.02008 10.72C6.28008 10.9734 6.68008 11.0334 6.98675 10.92L7.16675 10.84C7.44008 10.6934 7.76008 10.4667 8.11341 10.1667C8.43341 9.89337 8.78008 9.57337 9.20008 9.16004C9.52675 8.82671 9.85341 8.47337 10.1934 8.08004C10.5067 7.71337 10.7334 7.40004 10.8734 7.14004L10.9534 6.94004C10.9934 6.78671 11.0067 6.70004 11.0067 6.60671C11.0067 6.36671 10.9201 6.15337 10.7534 5.98671L10.2534 5.46671C10.1201 5.33337 10.0201 5.20671 9.95341 5.09337C9.90008 5.00671 9.88008 4.93337 9.88008 4.86671C9.88008 4.81337 9.90008 4.73337 9.93341 4.65337C9.98008 4.54671 10.0534 4.42671 10.1467 4.30004L11.6934 2.11337C11.7601 2.02004 11.8401 1.95337 11.9401 1.90671C12.0467 1.86004 12.1601 1.83337 12.2734 1.83337ZM6.70008 10.0067L6.80675 10.46L6.62675 9.99337C6.66008 9.98671 6.68675 9.99337 6.70008 10.0067Z" fill="#FFDBAA"/>
-          <path d="M3.66667 6.49996C3.94 6.49996 4.16667 6.27329 4.16667 5.99996C4.16667 5.75996 4.40667 5.25996 4.80667 4.83329C5.2 4.41329 5.63333 4.16663 6 4.16663C6.27333 4.16663 6.5 3.93996 6.5 3.66663C6.5 3.39329 6.27333 3.16663 6 3.16663C5.35333 3.16663 4.67333 3.51329 4.08 4.14663C3.52667 4.73996 3.16667 5.46663 3.16667 5.99996C3.16667 6.27329 3.39333 6.49996 3.66667 6.49996Z" fill="#FFDBAA"/>
-          <path d="M1.33333 6.50004C1.60667 6.50004 1.83333 6.27337 1.83333 6.00004C1.83333 3.70004 3.7 1.83337 6 1.83337C6.27333 1.83337 6.5 1.60671 6.5 1.33337C6.5 1.06004 6.27333 0.833374 6 0.833374C3.15333 0.833374 0.833333 3.15337 0.833333 6.00004C0.833333 6.27337 1.06 6.50004 1.33333 6.50004Z" fill="#FFDBAA"/>
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M4.36675 15.1667C5.12008 15.1667 5.91341 14.9867 6.73341 14.64C7.53341 14.3 8.34008 13.8334 9.12675 13.2667C9.90675 12.6934 10.6601 12.0534 11.3734 11.3534C12.0801 10.64 12.7201 9.88671 13.2867 9.11337C13.8601 8.31337 14.3201 7.51337 14.6467 6.74004C14.9934 5.91337 15.1667 5.11337 15.1667 4.36004C15.1667 3.84004 15.0734 3.34671 14.8934 2.88671C14.7067 2.41337 14.4067 1.97337 14.0001 1.59337C13.4867 1.08671 12.9001 0.833374 12.2734 0.833374C12.0134 0.833374 11.7467 0.893374 11.5201 1.00004C11.2601 1.12004 11.0401 1.30004 10.8801 1.54004L9.33341 3.72004C9.19341 3.91337 9.08675 4.10004 9.01341 4.28671C8.92675 4.48671 8.88008 4.68671 8.88008 4.88004C8.88008 5.13337 8.95341 5.38004 9.09341 5.61337C9.19341 5.79337 9.34675 5.98671 9.54008 6.18004L9.99341 6.65337C9.98675 6.67337 9.98008 6.68671 9.97341 6.70004C9.89341 6.84004 9.73341 7.08004 9.42675 7.44004C9.10008 7.81337 8.79341 8.15337 8.48675 8.46671C8.09341 8.85337 7.76675 9.16004 7.46008 9.41337C7.08008 9.73337 6.83341 9.89337 6.68675 9.96671L6.70008 10L6.21341 9.52004C6.00675 9.31337 5.80675 9.16004 5.61341 9.06004C5.24675 8.83337 4.78008 8.79337 4.31341 8.98671C4.14008 9.06004 3.95341 9.16004 3.75341 9.30004L1.54008 10.8734C1.29341 11.04 1.11341 11.2534 1.00675 11.5067C0.906748 11.76 0.860082 11.9934 0.860082 12.2267C0.860082 12.5467 0.933414 12.8667 1.07341 13.1667C1.21342 13.4667 1.38675 13.7267 1.60675 13.9667C1.98675 14.3867 2.40008 14.6867 2.88008 14.88C3.34008 15.0667 3.84008 15.1667 4.36675 15.1667ZM12.2734 1.83337C12.6401 1.83337 12.9801 1.99337 13.3067 2.31337C13.6134 2.60004 13.8267 2.91337 13.9601 3.25337C14.1001 3.60004 14.1667 3.96671 14.1667 4.36004C14.1667 4.98004 14.0201 5.65337 13.7267 6.34671C13.4267 7.05337 13.0067 7.78671 12.4734 8.52004C11.9401 9.25337 11.3334 9.96671 10.6667 10.64C10.0001 11.3 9.28008 11.9134 8.54008 12.4534C7.82008 12.98 7.08008 13.4067 6.34675 13.7134C5.20675 14.2 4.14008 14.3134 3.26008 13.9467C2.92008 13.8067 2.62008 13.5934 2.34675 13.2867C2.19341 13.12 2.07341 12.94 1.97341 12.7267C1.89341 12.56 1.85341 12.3867 1.85341 12.2134C1.85341 12.1067 1.87341 12 1.92675 11.88C1.94675 11.84 1.98675 11.7667 2.11341 11.68L4.32675 10.1067C4.46008 10.0134 4.58008 9.94671 4.69341 9.90004C4.84008 9.84004 4.90008 9.78004 5.12675 9.92004C5.26008 9.98671 5.38008 10.0867 5.51341 10.22L6.02008 10.72C6.28008 10.9734 6.68008 11.0334 6.98675 10.92L7.16675 10.84C7.44008 10.6934 7.76008 10.4667 8.11341 10.1667C8.43341 9.89337 8.78008 9.57337 9.20008 9.16004C9.52675 8.82671 9.85341 8.47337 10.1934 8.08004C10.5067 7.71337 10.7334 7.40004 10.8734 7.14004L10.9534 6.94004C10.9934 6.78671 11.0067 6.70004 11.0067 6.60671C11.0067 6.36671 10.9201 6.15337 10.7534 5.98671L10.2534 5.46671C10.1201 5.33337 10.0201 5.20671 9.95341 5.09337C9.90008 5.00671 9.88008 4.93337 9.88008 4.86671C9.88008 4.81337 9.90008 4.73337 9.93341 4.65337C9.98008 4.54671 10.0534 4.42671 10.1467 4.30004L11.6934 2.11337C11.7601 2.02004 11.8401 1.95337 11.9401 1.90671C12.0467 1.86004 12.1601 1.83337 12.2734 1.83337ZM6.70008 10.0067L6.80675 10.46L6.62675 9.99337C6.66008 9.98671 6.68675 9.99337 6.70008 10.0067Z" fill="currentColor"/>
+          <path d="M3.66667 6.49996C3.94 6.49996 4.16667 6.27329 4.16667 5.99996C4.16667 5.75996 4.40667 5.25996 4.80667 4.83329C5.2 4.41329 5.63333 4.16663 6 4.16663C6.27333 4.16663 6.5 3.93996 6.5 3.66663C6.5 3.39329 6.27333 3.16663 6 3.16663C5.35333 3.16663 4.67333 3.51329 4.08 4.14663C3.52667 4.73996 3.16667 5.46663 3.16667 5.99996C3.16667 6.27329 3.39333 6.49996 3.66667 6.49996Z" fill="currentColor"/>
+          <path d="M1.33333 6.50004C1.60667 6.50004 1.83333 6.27337 1.83333 6.00004C1.83333 3.70004 3.7 1.83337 6 1.83337C6.27333 1.83337 6.5 1.60671 6.5 1.33337C6.5 1.06004 6.27333 0.833374 6 0.833374C3.15333 0.833374 0.833333 3.15337 0.833333 6.00004C0.833333 6.27337 1.06 6.50004 1.33333 6.50004Z" fill="currentColor"/>
         </svg>
-        <a class="phone" href="tel:{{section.settings.store_phone}}">
-          {{ section.settings.store_phone }}
+        <a class="phone" href="tel:{{theme.store_phone}}">
+          {{ theme.store_phone }}
           </a>
           </span>
       <span>|</span>
       <span>
-        <svg width="16" height="12" viewBox="0 0 16 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M13.3184 11.7769H2.45257C1.80229 11.7761 1.17889 11.5173 0.719115 11.0575C0.259339 10.5976 0.00072575 9.97417 0 9.32389V2.45257C0.000725985 1.80233 0.259354 1.17893 0.719143 0.719144C1.17893 0.259354 1.80233 0.000725985 2.45257 0H13.3184C13.9687 0.00072575 14.5921 0.25934 15.052 0.719116C15.5119 1.17889 15.7706 1.80229 15.7714 2.45257V9.32389C15.7707 9.97425 15.512 10.5978 15.0522 11.0576C14.5923 11.5175 13.9688 11.7762 13.3184 11.7769ZM2.45257 1.14286C2.10532 1.14322 1.7724 1.28132 1.52686 1.52686C1.28132 1.77241 1.14322 2.10533 1.14286 2.45257V9.32389C1.1431 9.67121 1.28115 10.0042 1.5267 10.2499C1.77226 10.4955 2.10525 10.6337 2.45257 10.6341H13.3184C13.6658 10.6337 13.9988 10.4955 14.2444 10.2499C14.4901 10.0043 14.6282 9.67125 14.6286 9.32389V2.45257C14.6281 2.10528 14.4899 1.77236 14.2443 1.52684C13.9987 1.28131 13.6657 1.14322 13.3184 1.14286H2.45257Z" fill="#FFDBAA"/>
-          <path d="M7.87856 7.42634C7.39911 7.43106 6.93207 7.27404 6.55285 6.98063L0.441765 2.11069C0.323251 2.01618 0.247134 1.87846 0.230159 1.72783C0.213185 1.5772 0.256742 1.426 0.35125 1.30749C0.445758 1.18897 0.583475 1.11286 0.734104 1.09588C0.884734 1.07891 1.03594 1.12247 1.15445 1.21697L7.26371 6.08692C7.44418 6.21492 7.6601 6.28341 7.88136 6.28284C8.10262 6.28227 8.31819 6.21266 8.49799 6.08372L14.5318 1.21926C14.6497 1.12414 14.8006 1.07976 14.9512 1.09588C15.1018 1.112 15.2399 1.18729 15.335 1.3052C15.4301 1.42311 15.4745 1.57397 15.4584 1.7246C15.4423 1.87523 15.367 2.01329 15.2491 2.1084L9.21708 6.97286C8.83524 7.27144 8.36325 7.43135 7.87856 7.42634Z" fill="#FFDBAA"/>
+        <svg width="13" height="10" viewBox="0 0 16 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M13.3184 11.7769H2.45257C1.80229 11.7761 1.17889 11.5173 0.719115 11.0575C0.259339 10.5976 0.00072575 9.97417 0 9.32389V2.45257C0.000725985 1.80233 0.259354 1.17893 0.719143 0.719144C1.17893 0.259354 1.80233 0.000725985 2.45257 0H13.3184C13.9687 0.00072575 14.5921 0.25934 15.052 0.719116C15.5119 1.17889 15.7706 1.80229 15.7714 2.45257V9.32389C15.7707 9.97425 15.512 10.5978 15.0522 11.0576C14.5923 11.5175 13.9688 11.7762 13.3184 11.7769ZM2.45257 1.14286C2.10532 1.14322 1.7724 1.28132 1.52686 1.52686C1.28132 1.77241 1.14322 2.10533 1.14286 2.45257V9.32389C1.1431 9.67121 1.28115 10.0042 1.5267 10.2499C1.77226 10.4955 2.10525 10.6337 2.45257 10.6341H13.3184C13.6658 10.6337 13.9988 10.4955 14.2444 10.2499C14.4901 10.0043 14.6282 9.67125 14.6286 9.32389V2.45257C14.6281 2.10528 14.4899 1.77236 14.2443 1.52684C13.9987 1.28131 13.6657 1.14322 13.3184 1.14286H2.45257Z" fill="currentColor"/>
+          <path d="M7.87856 7.42634C7.39911 7.43106 6.93207 7.27404 6.55285 6.98063L0.441765 2.11069C0.323251 2.01618 0.247134 1.87846 0.230159 1.72783C0.213185 1.5772 0.256742 1.426 0.35125 1.30749C0.445758 1.18897 0.583475 1.11286 0.734104 1.09588C0.884734 1.07891 1.03594 1.12247 1.15445 1.21697L7.26371 6.08692C7.44418 6.21492 7.6601 6.28341 7.88136 6.28284C8.10262 6.28227 8.31819 6.21266 8.49799 6.08372L14.5318 1.21926C14.6497 1.12414 14.8006 1.07976 14.9512 1.09588C15.1018 1.112 15.2399 1.18729 15.335 1.3052C15.4301 1.42311 15.4745 1.57397 15.4584 1.7246C15.4423 1.87523 15.367 2.01329 15.2491 2.1084L9.21708 6.97286C8.83524 7.27144 8.36325 7.43135 7.87856 7.42634Z" fill="currentColor"/>
         </svg>
-        <a class="mail" href="mailto:{{section.settings.store_email}}">
-          {{ section.settings.store_email }}
+        <a class="mail" href="mailto:{{theme.store_email}}">
+          {{ theme.store_email }}
           </a>
           </span>
     </div>
@@ -69,7 +90,58 @@
     </div>
   </div>
 </div>
-<header class="gl-header {% if is_sticky %}gl-header-sticky{% endif %}">
+{% assign is_transparent_header = section.settings.is_transparent %}
+{% if is_transparent_header == nil %}
+  {% assign is_transparent_header = true %}
+{% endif %}
+{% assign header_bg_color = section.settings.header_bg_color | default: '#ffffff' %}
+{% assign header_text_color = section.settings.header_text_color | default: '#1e293b' %}
+
+<header class="gl-header {% if is_sticky %}gl-header-sticky{% endif %} {% if is_transparent_header %}gl-header--transparent{% endif %}"
+        style="--ra-header-bg: {% if is_transparent_header %}transparent{% else %}{{ header_bg_color }}{% endif %}; --ra-header-text: {{ header_text_color }};">
+  <style>
+    .gl-header {
+      background: var(--ra-header-bg, #ffffff) !important;
+      position: relative !important;
+    }
+    .gl-header.gl-header-sticky {
+      position: sticky !important;
+      top: 0 !important;
+      z-index: 1000 !important;
+    }
+    .gl-header.gl-header-sticky.is-stuck {
+      position: fixed !important;
+      top: 0 !important;
+      left: 0 !important;
+      right: 0 !important;
+      width: 100% !important;
+      z-index: 1000 !important;
+    }
+    .gl-header-spacer {
+      display: none;
+      width: 100%;
+    }
+    .gl-header.gl-header--transparent {
+      background: transparent !important;
+      box-shadow: none !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
+    }
+    .gl-header .gl-nav-link,
+    .gl-header .gl-logo-text,
+    .gl-header .gl-header-action-btn,
+    .gl-header .user-dropdown-toggle {
+      color: var(--ra-header-text, #1e293b) !important;
+    }
+    .gl-header .gl-nav-link::after,
+    .gl-header .gl-menu-toggle span {
+      background: var(--ra-header-text, #1e293b) !important;
+    }
+    .gl-header .gl-header-action-btn svg,
+    .gl-header .user-dropdown-toggle svg,
+    .gl-header .gl-nav-chevron {
+      color: var(--ra-header-text, #1e293b) !important;
+    }
+  </style>
   <div class="gl-container">
     <div class="gl-header-inner">
       <!-- Mobile Menu Toggle -->
@@ -169,13 +241,12 @@
       <div class="gl-header-actions">
         {% if show_search %}
           <button class="gl-header-action-btn" aria-label="Search">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="m20 20-3.5-3.5"></path>
             </svg>
           </button>
         {% endif %}
-
-    
 
         {% if show_fav %}
           <a
@@ -186,8 +257,8 @@
             data-auth-href-guest="{{ api_routes.customer_login | default: '/customer/login' }}"
             data-auth-href-auth="{{ api_routes.customer_wishlist | default: '/customer/account/wishlist' }}"
           >
-           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-               <path d="M12.62 20.81C12.28 20.93 11.72 20.93 11.38 20.81C8.48 19.82 2 15.69 2 8.68998C2 5.59998 4.49 3.09998 7.56 3.09998C9.38 3.09998 10.99 3.97998 12 5.33998C13.01 3.97998 14.63 3.09998 16.44 3.09998C19.51 3.09998 22 5.59998 22 8.68998C22 15.69 15.52 19.82 12.62 20.81Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
             </svg>
             <span
               class="gl-cart-count"
@@ -202,8 +273,10 @@
         {% endif %}
         {% if show_cart %}
           <a href="/checkout/cart" class="gl-header-action-btn gl-cart-btn" aria-label="Cart">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="8" cy="21" r="1"></circle>
+              <circle cx="19" cy="21" r="1"></circle>
+              <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path>
             </svg>
             <span
               class="gl-cart-count"
@@ -218,8 +291,9 @@
         {% endif %}
         <div class="user-dropdown-wrapper">
           <button type="button" class="user-dropdown-toggle" aria-label="User menu">
-            <svg width="22" height="22" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M24 26.6667C24 24.5449 23.1571 22.5101 21.6568 21.0098C20.1565 19.5095 18.1217 18.6667 16 18.6667M16 18.6667C13.8782 18.6667 11.8434 19.5095 10.3431 21.0098C8.84281 22.5101 7.99996 24.5449 7.99996 26.6667M16 18.6667C18.9455 18.6667 21.3333 16.2788 21.3333 13.3333C21.3333 10.3878 18.9455 7.99999 16 7.99999C13.0544 7.99999 10.6666 10.3878 10.6666 13.3333C10.6666 16.2788 13.0544 18.6667 16 18.6667ZM29.3333 16C29.3333 23.3638 23.3638 29.3333 16 29.3333C8.63616 29.3333 2.66663 23.3638 2.66663 16C2.66663 8.63619 8.63616 2.66666 16 2.66666C23.3638 2.66666 29.3333 8.63619 29.3333 16Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
             </svg>
           </button>
           <div class="user-dropdown-menu" data-gl-auth-menu>
@@ -277,6 +351,47 @@
     </div>
   </div>
 </header>
+<div class="gl-header-spacer" aria-hidden="true"></div>
+<script>
+  (function () {
+    const header = document.querySelector('.gl-header.gl-header-sticky');
+    const spacer = document.querySelector('.gl-header-spacer');
+    if (!header || !spacer) return;
+
+    function getHeaderOffsetTop() {
+      if (header.classList.contains('is-stuck')) {
+        return spacer.getBoundingClientRect().top + window.scrollY;
+      }
+      return header.getBoundingClientRect().top + window.scrollY;
+    }
+
+    function updateStickyHeader() {
+      const triggerY = getHeaderOffsetTop();
+      if (window.scrollY > triggerY && triggerY >= 0) {
+        if (!header.classList.contains('is-stuck')) {
+          spacer.style.height = header.offsetHeight + 'px';
+          spacer.style.display = 'block';
+          header.classList.add('is-stuck');
+        }
+      } else {
+        if (header.classList.contains('is-stuck')) {
+          header.classList.remove('is-stuck');
+          spacer.style.display = 'none';
+          spacer.style.height = '0px';
+        }
+      }
+    }
+
+    window.addEventListener('scroll', updateStickyHeader, { passive: true });
+    window.addEventListener('resize', function () {
+      if (header.classList.contains('is-stuck')) {
+        spacer.style.height = header.offsetHeight + 'px';
+      }
+      updateStickyHeader();
+    }, { passive: true });
+    updateStickyHeader();
+  })();
+</script>
 
 <!-- Mobile Menu Panel -->
 <div class="gl-mobile-menu" id="mobileMenu">

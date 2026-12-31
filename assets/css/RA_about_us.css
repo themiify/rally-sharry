@@ -47,6 +47,8 @@
 .sfa__title {
   font-size: 16px;
   font-weight: 600;
+  line-height: 1.625;
+  color: var(--gl-heading);
   display: flex;
   align-items: center;
   justify-content: flex-start;
@@ -59,7 +61,7 @@
   display: block;
   width: 92px;
   height: 1px;
-  background-color: #000000;
+  background-color: currentColor;
   flex-shrink: 0;
 }
 
@@ -69,7 +71,7 @@
   width: 100%;
   font-size: 12px;
   line-height: 1.625;
-  text-align: right;
+  text-align: start;
 }
 
 @media (min-width: 640px) {
@@ -89,8 +91,9 @@
   z-index: 3;
   font-weight: 500;
   font-size: 14px;
+  line-height: 1.625;
   padding-bottom: 16px;
-  padding-right: 16px;
+  padding-inline-start: 16px;
   margin: 0;
 }
 
@@ -102,10 +105,12 @@
 
 .sfa__first-words {
   display: inline;
+  color: var(--gl-heading);
 }
 
 .fade-word,
 .sfa__word {
+  color: var(--gl-heading);
   opacity: 0.5;
   display: inline-block;
   transition: opacity 0.5s ease;
@@ -144,17 +149,19 @@
 .sfa__border-v {
   position: absolute;
   bottom: 0;
-  right: 0;
+  inset-inline-start: 0;
   width: 1px;
   height: 80%;
-  background-color: #9ca3af;
+  background-color: var(--gl-heading);
+  opacity: 0.45;
 }
 
 .sfa__border-h {
   position: absolute;
   bottom: 0;
-  right: 0;
+  inset-inline-start: 0;
   width: 100%;
   height: 1px;
-  background-color: #9ca3af;
+  background-color: var(--gl-heading);
+  opacity: 0.45;
 }

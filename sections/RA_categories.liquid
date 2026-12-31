@@ -1,59 +1,155 @@
-<link rel="stylesheet" href="{{ 'RA_categories.css' | asset_url }}">
-
 {% assign c = section.settings %}
+
+{% if request.is_rtl %}
+  {% assign section_title = c.section_title_ar | default: c.section_title_en | default: 'الأقسام' %}
+  {% assign more_btn_text = c.more_btn_text_ar | default: c.more_btn_text_en | default: 'المزيد' %}
+{% else %}
+  {% assign section_title = c.section_title_en | default: c.section_title_ar | default: 'Categories' %}
+  {% assign more_btn_text = c.more_btn_text_en | default: c.more_btn_text_ar | default: 'More' %}
+{% endif %}
+
+{% if c.switch_color %}
+  {% assign section_title_color = c.section_title_color | default: 'var(--gl-heading)' %}
+  {% assign card_title_color = c.title_color | default: 'var(--gl-heading)' %}
+  {% assign border_color = c.border_color | default: 'var(--gl-heading)' %}
+  {% assign btn_color = c.button_color | default: 'var(--gl-heading)' %}
+  {% assign btn_bg_color = c.button_bg_color | default: 'transparent' %}
+{% else %}
+  {% assign section_title_color = 'var(--gl-heading)' %}
+  {% assign card_title_color = 'var(--gl-heading)' %}
+  {% assign border_color = 'var(--gl-heading)' %}
+  {% assign btn_color = 'var(--gl-heading)' %}
+  {% assign btn_bg_color = 'transparent' %}
+{% endif %}
+
+{% assign source = c.categories_source | default: 'manual' %}
+{% assign resolved_cats = section.resolved.categories %}
 
 <section data-ra-section="categories" class="sf-categories sf-{{ section.id }} {% if c.margin_switch %}sf-categories--no-margin{% endif %}" style="{% if c.margin_switch %}margin-bottom: 0px !important;{% else %}margin-bottom: 30px !important;{% endif %}">
   <div class="sfc__container gl-container">
+    {% if section_title != blank %}
+      <div class="sfc__header">
+        <h2 class="sfc__title" style="color: {{ section_title_color }};">
+          {{ section_title }}
+        </h2>
+      </div>
+    {% endif %}
+
     <div class="sfc__wrapper">
-      {% if c.slider_option %}
+      {% if source == 'store' and resolved_cats == blank or source == 'store' and resolved_cats.size == 0 %}
+        <div class="sfc__empty" style="color: {{ section_title_color }}; border-color: {{ section_title_color }};">
+          {% if request.is_rtl %}
+            يرجى اختيار الأقسام من إعدادات القسم في التخصيص
+          {% else %}
+            Please select categories from section settings
+          {% endif %}
+        </div>
+      {% elsif c.slider_option %}
         <div class="swiper sfc__swiper sfc__swiper-{{ section.id }}">
           <div class="swiper-wrapper">
+            {% if source == 'store' %}
+              {% for cat in resolved_cats %}
+                <div class="swiper-slide sfc__slide" style="--ra-idx: {{ forloop.index0 }};">
+                  <a href="{{ cat.url | default: '#' }}" class="sfc__card">
+                    {% assign mod = forloop.index | modulo: 2 %}
+                    <div class="sfc__image-box {% if mod == 0 %}sfc__image-box--even{% else %}sfc__image-box--odd{% endif %}" style="border-color: {{ border_color }};">
+                      {% if cat.image != blank %}
+                        <img src="{{ cat.image }}" alt="{{ cat.name | escape }}" class="sfc__img" loading="lazy">
+                      {% endif %}
+                    </div>
+                    {% if cat.name != blank %}
+                      <h3 class="sfc__name" style="color: {{ card_title_color }};">
+                        {{ cat.name }}
+                      </h3>
+                    {% endif %}
+                  </a>
+                </div>
+              {% endfor %}
+            {% else %}
+              {% for item in c.all_categories %}
+                {% if request.is_rtl %}
+                  {% assign cat_name = item.categ_name_ar | default: item.categ_name_en %}
+                {% else %}
+                  {% assign cat_name = item.categ_name_en | default: item.categ_name_ar %}
+                {% endif %}
+                <div class="swiper-slide sfc__slide" style="--ra-idx: {{ forloop.index0 }};">
+                  {% assign cat_link = item.categ_url.url | default: item.categ_url | default: '#' %}
+                  <a href="{{ cat_link }}" class="sfc__card">
+                    {% assign mod = forloop.index | modulo: 2 %}
+                    <div class="sfc__image-box {% if mod == 0 %}sfc__image-box--even{% else %}sfc__image-box--odd{% endif %}" style="border-color: {{ border_color }};">
+                      {% if item.categ_img != blank %}
+                        <img src="{{ item.categ_img }}" alt="{{ cat_name | escape }}" class="sfc__img" loading="lazy">
+                      {% endif %}
+                    </div>
+                    {% if cat_name != blank %}
+                      <h3 class="sfc__name" style="color: {{ card_title_color }};">
+                        {{ cat_name }}
+                      </h3>
+                    {% endif %}
+                  </a>
+                </div>
+              {% endfor %}
+            {% endif %}
+          </div>
+          <div class="swiper-pagination sfc__pagination"></div>
+        </div>
+      {% else %}
+        <div class="sfc__grid">
+          {% if source == 'store' %}
+            {% for cat in resolved_cats %}
+              <a href="{{ cat.url | default: '#' }}" class="sfc__card" style="--ra-idx: {{ forloop.index0 }};">
+                {% assign mod = forloop.index | modulo: 2 %}
+                <div class="sfc__image-box {% if mod == 0 %}sfc__image-box--even{% else %}sfc__image-box--odd{% endif %}" style="border-color: {{ border_color }};">
+                  {% if cat.image != blank %}
+                    <img src="{{ cat.image }}" alt="{{ cat.name | escape }}" class="sfc__img" loading="lazy">
+                  {% endif %}
+                </div>
+                {% if cat.name != blank %}
+                  <h3 class="sfc__name" style="color: {{ card_title_color }};">
+                    {{ cat.name }}
+                  </h3>
+                {% endif %}
+              </a>
+            {% endfor %}
+          {% else %}
             {% for item in c.all_categories %}
               {% if request.is_rtl %}
                 {% assign cat_name = item.categ_name_ar | default: item.categ_name_en %}
               {% else %}
                 {% assign cat_name = item.categ_name_en | default: item.categ_name_ar %}
               {% endif %}
-              <div class="swiper-slide sfc__slide" style="--ra-idx: {{ forloop.index0 }};">
-                <a href="{{ item.categ_url | default: '#' }}" class="sfc__card">
-                  {% assign mod = forloop.index | modulo: 2 %}
-                  <div class="sfc__image-box {% if mod == 0 %}sfc__image-box--even{% else %}sfc__image-box--odd{% endif %}">
+              {% assign cat_link = item.categ_url.url | default: item.categ_url | default: '#' %}
+              <a href="{{ cat_link }}" class="sfc__card" style="--ra-idx: {{ forloop.index0 }};">
+                {% assign mod = forloop.index | modulo: 2 %}
+                <div class="sfc__image-box {% if mod == 0 %}sfc__image-box--even{% else %}sfc__image-box--odd{% endif %}" style="border-color: {{ border_color }};">
+                  {% if item.categ_img != blank %}
                     <img src="{{ item.categ_img }}" alt="{{ cat_name | escape }}" class="sfc__img" loading="lazy">
-                  </div>
-                  {% if cat_name != blank %}
-                    <h3 class="sfc__name" style="color: {{ c.title_color | default: '#000000' }};">
-                      {{ cat_name }}
-                    </h3>
                   {% endif %}
-                </a>
-              </div>
+                </div>
+                {% if cat_name != blank %}
+                  <h3 class="sfc__name" style="color: {{ card_title_color }};">
+                    {{ cat_name }}
+                  </h3>
+                {% endif %}
+              </a>
             {% endfor %}
-          </div>
-          <div class="swiper-pagination sfc__pagination"></div>
-        </div>
-      {% else %}
-        <div class="sfc__grid">
-          {% for item in c.all_categories %}
-            {% if request.is_rtl %}
-              {% assign cat_name = item.categ_name_ar | default: item.categ_name_en %}
-            {% else %}
-              {% assign cat_name = item.categ_name_en | default: item.categ_name_ar %}
-            {% endif %}
-            <a href="{{ item.categ_url | default: '#' }}" class="sfc__card" style="--ra-idx: {{ forloop.index0 }};">
-              {% assign mod = forloop.index | modulo: 2 %}
-              <div class="sfc__image-box {% if mod == 0 %}sfc__image-box--even{% else %}sfc__image-box--odd{% endif %}">
-                <img src="{{ item.categ_img }}" alt="{{ cat_name | escape }}" class="sfc__img" loading="lazy">
-              </div>
-              {% if cat_name != blank %}
-                <h3 class="sfc__name" style="color: {{ c.title_color | default: '#000000' }};">
-                  {{ cat_name }}
-                </h3>
-              {% endif %}
-            </a>
-          {% endfor %}
+          {% endif %}
         </div>
       {% endif %}
     </div>
+
+    {% if c.show_more_btn != false %}
+      {% assign more_link = c.more_btn_url.url | default: c.more_btn_url | default: '/categories' %}
+      <div class="sfc__more-wrap">
+        <a href="{{ more_link }}" class="sfc__more-btn" style="color: {{ btn_color }}; background-color: {{ btn_bg_color }}; border-color: {{ btn_color }};">
+          <span style="color: {{ btn_color }};">{{ more_btn_text }}</span>
+          <svg class="sfc__more-icon" style="color: {{ btn_color }};" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+        </a>
+      </div>
+    {% endif %}
   </div>
 </section>
 
