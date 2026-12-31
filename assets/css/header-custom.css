@@ -29,6 +29,11 @@
   gap: 6px !important;
 }
 
+.contact-info svg {
+  flex-shrink: 0 !important;
+  display: block !important;
+}
+
 .contact-info a {
   color: #FFDBAA !important;
   text-decoration: none !important;
@@ -124,11 +129,15 @@
 .gl-header {
   background: #ffffff !important;
   border-bottom: 1px solid rgba(0, 0, 0, 0.06) !important;
-  position: sticky !important;
-  top: 0 !important;
-
+  position: relative !important;
   width: 100% !important;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.gl-header.gl-header-sticky {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 1000 !important;
 }
 
 .gl-header-inner {
@@ -268,13 +277,19 @@
   flex-shrink: 0 !important;
 }
 
+.gl-header-actions {
+  display: flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+}
+
 .gl-header-action-btn,
 .user-dropdown-toggle {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
-  width: 42px !important;
-  height: 42px !important;
+  width: 34px !important;
+  height: 34px !important;
   border-radius: 50% !important;
   background: transparent !important;
   border: none !important;

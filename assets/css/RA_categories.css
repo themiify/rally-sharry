@@ -13,11 +13,48 @@
   width: 100%;
 }
 
+/* Section Header */
+.sfc__header {
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.sfc__title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--gl-heading);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 16px;
+  margin: 0;
+}
+
+.sfc__title::before {
+  content: '';
+  display: block;
+  width: 92px;
+  height: 1px;
+  background-color: currentColor;
+  flex-shrink: 0;
+}
+
 .sfc__wrapper {
   width: 100%;
   display: flex;
   flex-direction: column;
   justify-content: center;
+}
+
+.sfc__empty {
+  width: 100%;
+  padding: 32px 16px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--gl-heading);
+  border: 1px dashed var(--gl-heading);
+  opacity: 0.7;
 }
 
 /* Grid Layout */
@@ -58,7 +95,7 @@
   height: 159px;
   padding: 4px;
   border-style: solid;
-  border-color: #000000;
+  border-color: var(--gl-heading);
   overflow: hidden;
 }
 
@@ -103,6 +140,7 @@
   text-align: center;
   font-weight: 600;
   font-size: 12px;
+  color: var(--gl-heading);
   margin: 0;
 }
 
@@ -165,5 +203,50 @@
 }
 
 .sfc__pagination .swiper-pagination-bullet {
-  background-color: #808080 !important;
+  background-color: var(--gl-heading) !important;
+  opacity: 0.35;
+}
+
+.sfc__pagination .swiper-pagination-bullet-active {
+  opacity: 1;
+}
+
+/* More Button */
+.sfc__more-wrap {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+.sfc__more-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-width: 156px;
+  padding: 10px 28px;
+  border: 1px solid var(--gl-heading);
+  background-color: transparent;
+  color: var(--gl-heading);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.sfc__more-btn:hover {
+  opacity: 0.75;
+}
+
+.sfc__more-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  display: block;
+  color: currentColor;
+}
+
+[dir="ltr"] .sfc__more-icon {
+  transform: rotate(180deg);
 }

@@ -8,12 +8,14 @@
   {% assign btn_txt = c.btn_txt_en | default: c.btn_txt_ar %}
 {% endif %}
 
+{% assign main_btn_url = c.btn_url.url | default: c.btn_url | default: '#' %}
+
 <section data-ra-section="cinema-slider" class="rac-cinema rac-{{ section.id }} {% if c.margin_switch %}rac-cinema--no-margin{% endif %}" style="{% if c.margin_switch %}margin-bottom: 0px !important;{% else %}margin-bottom: 30px !important;{% endif %}">
   <div class="rac__content {% if c.is_switch %}rac__content--reverse{% endif %}" data-mask="{{ c.is_mask | default: false }}">
     <div class="rac__title-box" style="color: {{ c.text_color | default: '#ffffff' }};">
       <div id="active-card-title-container" class="rac__active-title"></div>
       {% if c.is_btn %}
-        <a href="{{ c.btn_url | default: '#' }}" class="rac__btn" style="background-color: {{ c.btn_bg | default: '#ffffff' }}; color: {{ c.btn_color | default: '#000000' }};">
+        <a href="{{ main_btn_url }}" class="rac__btn" style="background-color: {{ c.btn_bg | default: '#ffffff' }}; color: {{ c.btn_color | default: '#000000' }};">
           <span>{{ btn_txt }}</span>
           <i class="sicon-arrow-left"></i>
         </a>
@@ -39,14 +41,24 @@
             {% else %}
               {% assign card_name = card.card_name_en | default: card.card_name_ar %}
             {% endif %}
-            {% if card.add_video_url != blank or card.card_img != blank %}
-              <div class="swiper-slide rac__slide" tabindex="0" data-card-name="{{ card_name | escape }}" data-btn-url="{{ card.btn_url | default: '#' }}" style="--ra-idx: {{ forloop.index0 }};">
-                <a href="{{ card.btn_url | default: '#' }}" class="rac__card-link">
+            {% assign card_link = card.btn_url.url | default: card.btn_url | default: '#' %}
+            {% assign use_video = false %}
+            {% if card.add_video_instead_of_image and card.add_video_url != blank %}
+              {% assign use_video = true %}
+            {% endif %}
+
+            {% if use_video or card.card_img != blank %}
+              <div class="swiper-slide rac__slide"
+                   tabindex="0"
+                   data-real-index="{{ forloop.index0 }}"
+                   data-card-name="{{ card_name | escape }}"
+                   data-btn-url="{{ card_link }}"
+                   {% if use_video %}data-video-url="{{ card.add_video_url | escape }}"{% endif %}
+                   style="--ra-idx: {{ forloop.index0 }};">
+                <a href="{{ card_link }}" class="rac__card-link">
                   <div class="rac__card-inner">
-                    {% if card.add_video_instead_of_image and card.add_video_url != blank %}
-                      <video playsinline autoplay muted loop preload="metadata" loading="lazy" class="rac__card-video">
-                        <source src="{{ card.add_video_url }}" type="video/mp4">
-                      </video>
+                    {% if use_video %}
+                      <video class="rac__card-video" src="{{ card.add_video_url }}" playsinline autoplay muted loop preload="auto"></video>
                     {% elsif card.card_img != blank %}
                       <img src="{{ card.card_img }}" alt="{{ card_name | escape }}" class="rac__card-img" loading="lazy">
                     {% endif %}
@@ -80,9 +92,60 @@
     const swiperContainer = sectionEl.querySelector(".rac__swiper");
     if (!contentEl || !swiperContainer) return;
 
+    const wrapperEl = swiperContainer.querySelector(".swiper-wrapper");
     const titleContainer = sectionEl.querySelector("#active-card-title-container");
     const progressFillers = sectionEl.querySelectorAll(".rac__filler");
     const pageCounters = sectionEl.querySelectorAll(".rac__current-page");
+
+    function getEmbedUrl(rawUrl) {
+      if (!rawUrl) return null;
+      const ytMatch = rawUrl.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+      if (ytMatch && ytMatch[1]) {
+        const id = ytMatch[1];
+        return `https://www.youtube.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&controls=0&playsinline=1&rel=0`;
+      }
+      const vimeoMatch = rawUrl.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+      if (vimeoMatch && vimeoMatch[1]) {
+        return `https://player.vimeo.com/video/${vimeoMatch[1]}?autoplay=1&muted=1&loop=1&background=1`;
+      }
+      return null;
+    }
+
+    const originalSlides = Array.from(wrapperEl.querySelectorAll(".rac__slide"));
+    const realTotal = originalSlides.length;
+
+    // Re-index real slides cleanly (0..realTotal-1)
+    originalSlides.forEach(function (slide, idx) {
+      slide.setAttribute("data-real-index", String(idx));
+    });
+
+    // Swiper 12 loop with slidesPerView: 3 & centeredSlides: true needs >= 6 slides to avoid jump/snap glitches
+    if (realTotal > 1 && realTotal < 6) {
+      while (wrapperEl.querySelectorAll(".rac__slide").length < 6) {
+        originalSlides.forEach(function (orig) {
+          wrapperEl.appendChild(orig.cloneNode(true));
+        });
+      }
+    }
+
+    // Upgrade any YouTube/Vimeo slide videos to iframes and ensure direct videos play
+    sectionEl.querySelectorAll(".rac__slide[data-video-url]").forEach(function (slide) {
+      const videoUrl = slide.getAttribute("data-video-url");
+      const embedUrl = getEmbedUrl(videoUrl);
+      const inner = slide.querySelector(".rac__card-inner");
+      if (!inner) return;
+
+      if (embedUrl) {
+        inner.innerHTML = `<iframe src="${embedUrl}" class="rac__card-video" style="border:0;pointer-events:none;" allow="autoplay; encrypted-media" allowfullscreen loading="lazy"></iframe>`;
+      } else {
+        const vid = inner.querySelector("video");
+        if (vid) {
+          vid.muted = true;
+          vid.defaultMuted = true;
+          vid.play().catch(function () {});
+        }
+      }
+    });
 
     // Background video/image layer
     let bgLayer = document.createElement("div");
@@ -100,22 +163,26 @@
       bgLayer.classList.add("has-mask");
     }
 
-    let mainSwiper = null;
+    let lastBgKey = null;
 
-    if (typeof Swiper !== "undefined") {
-      mainSwiper = new Swiper(swiperContainer, {
-        slidesPerView: 3,
+    if (typeof Swiper !== "undefined" && realTotal > 0) {
+      new Swiper(swiperContainer, {
+        slidesPerView: realTotal === 1 ? 1 : 3,
         spaceBetween: 15,
-        loop: true,
+        loop: realTotal > 1,
         centeredSlides: true,
-        speed: 800,
-        autoplay: {
+        slideToClickedSlide: true,
+        watchSlidesProgress: true,
+        grabCursor: true,
+        speed: 700,
+        autoplay: realTotal > 1 ? {
           delay: 4000,
           disableOnInteraction: false,
-        },
+          pauseOnMouseEnter: true,
+        } : false,
         breakpoints: {
           768: {
-            slidesPerView: 3,
+            slidesPerView: realTotal === 1 ? 1 : 3,
             spaceBetween: 20
           }
         },
@@ -152,43 +219,60 @@
         }
       }
 
-      // Update Background Layer
-      bgLayer.innerHTML = "";
-      const video = activeSlide.querySelector("video");
+      // Update Background Layer only when source actually changes
+      const videoUrl = activeSlide.getAttribute("data-video-url");
       const img = activeSlide.querySelector("img");
+      const bgKey = videoUrl ? ("v:" + videoUrl) : (img ? ("i:" + img.src) : "");
 
-      if (video) {
-        const source = video.querySelector("source");
-        if (source) {
-          let bgVid = document.createElement("video");
-          bgVid.src = source.src;
-          bgVid.autoplay = true;
-          bgVid.loop = true;
-          bgVid.muted = true;
-          bgVid.playsInline = true;
-          bgVid.style.width = "100%";
-          bgVid.style.height = "100%";
-          bgVid.style.objectFit = "cover";
-          bgLayer.appendChild(bgVid);
+      if (bgKey !== lastBgKey) {
+        lastBgKey = bgKey;
+        bgLayer.innerHTML = "";
+
+        if (videoUrl) {
+          const embedUrl = getEmbedUrl(videoUrl);
+          if (embedUrl) {
+            let iframe = document.createElement("iframe");
+            iframe.src = embedUrl;
+            iframe.style.width = "100%";
+            iframe.style.height = "100%";
+            iframe.style.border = "0";
+            iframe.style.pointerEvents = "none";
+            iframe.setAttribute("allow", "autoplay; encrypted-media");
+            bgLayer.appendChild(iframe);
+          } else {
+            let bgVid = document.createElement("video");
+            bgVid.src = videoUrl;
+            bgVid.autoplay = true;
+            bgVid.loop = true;
+            bgVid.muted = true;
+            bgVid.defaultMuted = true;
+            bgVid.playsInline = true;
+            bgVid.preload = "auto";
+            bgVid.style.width = "100%";
+            bgVid.style.height = "100%";
+            bgVid.style.objectFit = "cover";
+            bgLayer.appendChild(bgVid);
+            bgVid.play().catch(function () {});
+          }
+        } else if (img) {
+          let bgImg = document.createElement("div");
+          bgImg.style.backgroundImage = `url("${img.src}")`;
+          bgImg.style.backgroundSize = "cover";
+          bgImg.style.backgroundPosition = "center";
+          bgImg.style.width = "100%";
+          bgImg.style.height = "100%";
+          bgLayer.appendChild(bgImg);
         }
-      } else if (img) {
-        let bgImg = document.createElement("div");
-        bgImg.style.backgroundImage = `url("${img.src}")`;
-        bgImg.style.backgroundSize = "cover";
-        bgImg.style.backgroundPosition = "center";
-        bgImg.style.width = "100%";
-        bgImg.style.height = "100%";
-        bgLayer.appendChild(bgImg);
       }
 
-      // Update Progress & Counter
-      const totalReal = (swiperInstance.realIndex || 0) + 1;
-      const totalSlides = swiperInstance.slides ? (swiperInstance.slides.length - (swiperInstance.loopedSlides * 2 || 0)) : 3;
-      const displayTotal = totalSlides > 0 ? totalSlides : 3;
-      const percent = Math.min(100, Math.max(10, (totalReal / displayTotal) * 100));
+      // Update Progress & Counter based on real card count
+      const realIndexAttr = parseInt(activeSlide.getAttribute("data-real-index"), 10);
+      const currentReal = (isNaN(realIndexAttr) ? (swiperInstance.realIndex || 0) : realIndexAttr) + 1;
+      const displayTotal = realTotal > 0 ? realTotal : 1;
+      const percent = Math.min(100, Math.max(10, (currentReal / displayTotal) * 100));
 
       progressFillers.forEach(f => f.style.width = `${percent}%`);
-      const formattedNum = String(totalReal).padStart(2, '0');
+      const formattedNum = String(currentReal).padStart(2, '0');
       pageCounters.forEach(c => c.textContent = formattedNum);
     }
   });

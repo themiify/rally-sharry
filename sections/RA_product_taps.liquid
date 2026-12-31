@@ -5,123 +5,177 @@
 {% if categories_list == blank or categories_list.size == 0 %}
   {% assign categories_list = c.all_category_fix %}
 {% endif %}
-{% if categories_list == blank or categories_list.size == 0 %}
-  {% assign categories_list = categories %}
+
+{% if c.switch_color %}
+  {% assign tab_color = c.tab_color | default: 'var(--gl-heading)' %}
+  {% assign tab_active_color = c.tab_active_color | default: 'var(--gl-heading)' %}
+  {% assign prod_title_color = c.product_title_color | default: 'var(--gl-heading)' %}
+  {% assign prod_desc_color = c.product_desc_color | default: 'var(--gl-heading)' %}
+  {% assign prod_price_color = c.price_color | default: 'var(--gl-heading)' %}
+  {% assign cart_btn_color = c.cart_btn_color | default: 'var(--gl-heading)' %}
+{% else %}
+  {% assign tab_color = 'var(--gl-heading)' %}
+  {% assign tab_active_color = 'var(--gl-heading)' %}
+  {% assign prod_title_color = 'var(--gl-heading)' %}
+  {% assign prod_desc_color = 'var(--gl-heading)' %}
+  {% assign prod_price_color = 'var(--gl-heading)' %}
+  {% assign cart_btn_color = 'var(--gl-heading)' %}
 {% endif %}
 
-<section data-ra-section="product-tabs" class="RA_product_taps RA_product_taps-{{ section.id }} {% if c.margin_switch %}mb-0{% else %}mb-10{% endif %}"
-         style="{% if c.margin_switch %}margin-bottom: 0px !important;{% else %}margin-bottom: 30px !important;{% endif %}">
-  <div class="gl-container container">
+{% if request.is_rtl %}
+  {% assign empty_cat_label = 'لا توجد منتجات في هذا التصنيف حالياً' %}
+  {% assign cart_aria_label = 'أضف للسلة' %}
+{% else %}
+  {% assign empty_cat_label = 'No products in this category yet' %}
+  {% assign cart_aria_label = 'Add to cart' %}
+{% endif %}
 
-    <!-- Tab Buttons Navigation Header -->
-    <div class="s-tabs-header flex gap-3 overflow-x-auto border-b border-gray-200 mb-6 pb-2">
-      {% for item in categories_list %}
-        <button type="button" 
-                class="s-tabs-header-item ra-tab-btn {% if forloop.first %}active{% endif %}" 
-                data-target="tab-panel-{{ section.id }}-{{ forloop.index }}"
-                style="--ra-idx: {{ forloop.index0 }};">
-          <span class="whitespace-nowrap font-bold text-base px-4 py-2 cursor-pointer">{{ item.name | default: item.title }}</span>
-        </button>
-      {% endfor %}
-    </div>
-
-    <!-- Tab Content Panels -->
-    <div class="s-tabs-content">
-      {% for item in categories_list %}
-        {% assign cat_id = item.id | default: item.category_id %}
-        {% assign cat_products = item.products | default: item.product_items | default: item.items %}
-        {% if cat_products == blank or cat_products.size == 0 %}
-          {% assign cat_products = collections.featured.products | default: collections.trending.products | default: products %}
+<section data-ra-section="product-tabs"
+         class="RA_product_taps RA_product_taps-{{ section.id }} {% if c.margin_switch %}RA_product_taps--no-margin{% endif %}"
+         data-products-url="{{ api_routes.products_index }}"
+         data-cart-url="{{ api_routes.cart_store | default: '/api/checkout/cart' }}"
+         data-empty-label="{{ empty_cat_label }}"
+         data-cart-label="{{ cart_aria_label }}"
+         style="--rat-tab-color: {{ tab_color }}; --rat-tab-active-color: {{ tab_active_color }}; --rat-title-color: {{ prod_title_color }}; --rat-desc-color: {{ prod_desc_color }}; --rat-price-color: {{ prod_price_color }}; --rat-cart-color: {{ cart_btn_color }}; {% if c.margin_switch %}margin-bottom: 0px !important;{% else %}margin-bottom: 30px !important;{% endif %}">
+  <div class="gl-container">
+    {% if categories_list == blank or categories_list.size == 0 %}
+      <div class="rat__empty">
+        {% if request.is_rtl %}
+          يرجى اختيار التصنيفات من إعدادات القسم في التخصيص
+        {% else %}
+          Please select categories from section settings
         {% endif %}
-        
-        {% assign tab_offset = forloop.index0 | times: 2 %}
-        {% assign cat_products_tab = cat_products | slice: tab_offset, 6 %}
-        {% if cat_products_tab == blank or cat_products_tab.size == 0 %}
-          {% assign cat_products_tab = cat_products %}
-        {% endif %}
+      </div>
+    {% else %}
+      <!-- Tab Buttons Navigation Header -->
+      <div class="s-tabs-header">
+        {% for item in categories_list %}
+          <button type="button"
+                  class="s-tabs-header-item ra-tab-btn {% if forloop.first %}active{% endif %}"
+                  data-target="tab-panel-{{ section.id }}-{{ forloop.index }}"
+                  style="--ra-idx: {{ forloop.index0 }};">
+            <span>{{ item.name | default: item.title }}</span>
+          </button>
+        {% endfor %}
+      </div>
 
-        <div class="ra-tab-panel {% if forloop.first %}block{% else %}hidden{% endif %}" 
-             id="tab-panel-{{ section.id }}-{{ forloop.index }}"
-             data-category-id="{{ cat_id }}"
-             style="{% if forloop.first %}display: block;{% else %}display: none;{% endif %}">
-          
-          <div class="ra-panel-body" style="display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch; width: 100%;">
-            
-            <!-- Right Column: Horizontal Products List Column (Desktop) -->
-            <div class="ra-products-col div1 sm:block hidden" style="width: 32%; min-width: 280px; max-height: 420px; overflow-y: auto; flex: 0 0 32%;">
-              <div class="s-products-list-horizontal-cards" style="display: flex; flex-direction: column; gap: 8px;">
-                {% if cat_products_tab != blank and cat_products_tab.size > 0 %}
-                  {% for prod in cat_products_tab limit: 6 %}
-                    {% assign p_img = prod.image | default: prod.base_image.medium_image_url | default: prod.base_image.url %}
-                    {% assign p_url = prod.url | default: prod.url_key | default: '#' %}
-                    <div class="s-product-card-entry {% if forloop.first %}active{% endif %}"
-                         data-image-src="{{ p_img }}"
-                         data-product-url="{{ p_url }}"
-                         style="display: flex; align-items: center; justify-content: space-between; padding: 10px; border: 1px solid #e5e7eb; border-radius: 12px; cursor: pointer; background: #ffffff; --ra-idx: {{ forloop.index0 }};">
-                      <div class="s-product-card-image" style="width: 80px; height: 80px; border-radius: 8px; overflow: hidden; flex-shrink: 0;">
-                        <a href="{{ p_url }}">
-                          <img src="{{ p_img }}" alt="{{ prod.name | escape }}" style="width: 100%; height: 100%; object-fit: cover;" loading="lazy">
-                        </a>
+      <!-- Tab Content Panels -->
+      <div class="s-tabs-content">
+        {% for item in categories_list %}
+          {% assign cat_id = item.id | default: item.category_id | default: item %}
+          {% assign cat_url = item.url | default: '#' %}
+          {% assign cat_name = item.name | default: item.title %}
+          {% assign cat_products = item.products | default: item.product_items | default: item.items %}
+          {% assign cat_img = item.image %}
+
+          <div class="ra-tab-panel {% if forloop.first %}is-active{% endif %}"
+               id="tab-panel-{{ section.id }}-{{ forloop.index }}"
+               data-category-id="{{ cat_id }}"
+               data-loaded="{% if cat_products != blank and cat_products.size > 0 %}true{% else %}false{% endif %}">
+
+            <div class="ra-panel-body">
+              <!-- Products Slider Column (Right in RTL) -->
+              <div class="ra-products-col">
+                <div class="rat__nav-row" data-rat-nav {% if cat_products == blank or cat_products.size <= 3 %}style="display: none;"{% endif %}>
+                  <button type="button" class="rat__nav-btn rat__nav-prev" data-rat-prev aria-label="Previous">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                  </button>
+                  <button type="button" class="rat__nav-btn rat__nav-next" data-rat-next aria-label="Next">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                  </button>
+                </div>
+
+                <div class="swiper rat__swiper" data-rat-swiper>
+                  <div class="swiper-wrapper" data-rat-products-container>
+                    {% if cat_products != blank and cat_products.size > 0 %}
+                      {% for prod in cat_products %}
+                        {% assign mod = forloop.index0 | modulo: 3 %}
+                        {% if mod == 0 %}
+                          <div class="swiper-slide">
+                            <div class="rat__list">
+                        {% endif %}
+                        {% assign p_img = prod.image | default: prod.base_image.medium_image_url | default: prod.base_image.url %}
+                        {% assign p_url = prod.url | default: prod.url_key | default: '#' %}
+                        {% assign p_desc = prod.short_description_text | default: prod.description_text | default: prod.short_description | default: prod.description | strip_html | strip | truncatewords: 12 %}
+                        {% assign p_cart_url = prod.actions.add_to_cart_url | default: api_routes.cart_store | default: '/api/checkout/cart' %}
+                        <div class="rat__item" style="--ra-idx: {{ forloop.index0 }};">
+                          <div class="rat__item-info">
+                            <h4 class="rat__item-title">
+                              <a href="{{ p_url }}">{{ prod.name }}</a>
+                            </h4>
+                            {% if p_desc != blank %}
+                              <p class="rat__item-desc">{{ p_desc }}</p>
+                            {% endif %}
+                            <div class="rat__item-footer">
+                              <span class="rat__item-price">
+                                {{ prod.formatted_price | default: prod.price }}
+                              </span>
+                              <button type="button"
+                                      class="rat__cart-btn"
+                                      data-gl-action="quick-add"
+                                      data-product-id="{{ prod.id }}"
+                                      data-add-to-cart-url="{{ p_cart_url }}"
+                                      aria-label="{{ cart_aria_label }}">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                  <circle cx="9" cy="21" r="1"></circle>
+                                  <circle cx="20" cy="21" r="1"></circle>
+                                  <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                                </svg>
+                              </button>
+                            </div>
+                          </div>
+                          <a href="{{ p_url }}" class="rat__item-thumb">
+                            {% if p_img != blank %}
+                              <img src="{{ p_img }}" alt="{{ prod.name | escape }}" loading="lazy">
+                            {% endif %}
+                          </a>
+                        </div>
+                        {% if mod == 2 or forloop.last %}
+                            </div>
+                          </div>
+                        {% endif %}
+                      {% endfor %}
+                    {% elsif cat_id != blank and cat_id != 0 %}
+                      <div class="swiper-slide">
+                        <div class="rat__list">
+                          {% for i in (1..3) %}
+                            <div class="rat__item rat__item--loading">
+                              <div class="rat__item-info">
+                                <div class="gl-skeleton" style="height: 16px; width: 65%; border-radius: 4px;"></div>
+                                <div class="gl-skeleton" style="height: 12px; width: 90%; border-radius: 4px;"></div>
+                                <div class="gl-skeleton" style="height: 14px; width: 35%; border-radius: 4px;"></div>
+                              </div>
+                              <div class="rat__item-thumb gl-skeleton"></div>
+                            </div>
+                          {% endfor %}
+                        </div>
                       </div>
-                      <div class="s-product-card-content" style="flex: 1; padding-inline-start: 12px; display: flex; flex-direction: column; gap: 4px;">
-                        <h4 class="s-product-card-title" style="font-size: 14px; font-weight: 700; color: #111827; margin: 0;">
-                          <a href="{{ p_url }}"style="color:var(--gl-primary)">{{ prod.name }}</a>
-                        </h4>
-                        <span class="s-product-card-price" style="font-size: 14px; font-weight: 800; color: #000000;">
-                          {{ prod.formatted_price | default: prod.price }}
-                        </span>
+                    {% else %}
+                      <div class="swiper-slide">
+                        <div class="rat__empty">{{ empty_cat_label }}</div>
                       </div>
-                    </div>
-                  {% endfor %}
-                {% endif %}
+                    {% endif %}
+                  </div>
+                </div>
               </div>
-            </div>
 
-            <!-- Mobile Horizontal Products Slider (Visible ONLY on Mobile <640px) -->
-            <div class="ra-mobile-slider-wrap sm:hidden block w-full mb-2">
-              <div class="ra-mobile-slider flex gap-3 overflow-x-auto pb-2" style="display: flex; gap: 12px; overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none;">
-                {% if cat_products_tab != blank and cat_products_tab.size > 0 %}
-                  {% for prod in cat_products_tab limit: 6 %}
-                    {% assign p_img = prod.image | default: prod.base_image.medium_image_url | default: prod.base_image.url %}
-                    {% assign p_url = prod.url | default: prod.url_key | default: '#' %}
-                    <div class="s-product-card-entry ra-mobile-card-item {% if forloop.first %}active{% endif %}"
-                         data-image-src="{{ p_img }}"
-                         data-product-url="{{ p_url }}"
-                         style="flex: 0 0 135px; width: 135px; display: flex; flex-direction: column; align-items: center; text-align: center; border: 1.5px solid #e5e7eb; border-radius: 10px; padding: 8px; background: #ffffff; cursor: pointer; --ra-idx: {{ forloop.index0 }};">
-                      <div class="s-product-card-image" style="width: 100%; height: 95px; border-radius: 8px; overflow: hidden; margin-bottom: 6px;">
-                        <img src="{{ p_img }}" alt="{{ prod.name | escape }}" style="width: 100%; height: 100%; object-fit: cover;" loading="lazy">
-                      </div>
-                      <div class="s-product-card-content" style="width: 100%; display: flex; flex-direction: column; gap: 2px;">
-                        <h4 class="s-product-card-title" style="font-size: 12px; font-weight: 700; color: #111827; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
-                          {{ prod.name }}
-                        </h4>
-                        <span class="s-product-card-price" style="font-size: 12px; font-weight: 800; color: #000000;">
-                          {{ prod.formatted_price | default: prod.price }}
-                        </span>
-                      </div>
-                    </div>
-                  {% endfor %}
-                {% endif %}
-              </div>
-            </div>
-
-            <!-- Left Column / Main Preview Image Box -->
-            <div class="ra-preview-col image" style="border-radius: 16px; overflow: hidden; background: #f3f4f6; position: relative;">
-              {% assign first_prod = cat_products_tab.first %}
-              {% if first_prod %}
-                {% assign f_img = first_prod.image | default: first_prod.base_image.medium_image_url | default: first_prod.base_image.url %}
-                {% assign f_url = first_prod.url | default: first_prod.url_key | default: '#' %}
-                <a href="{{ f_url }}" style="display: block; width: 100%; height: 100%;">
-                  <img src="{{ f_img }}" style="width: 100%; height: 100%; object-fit: cover;" alt="{{ first_prod.name | escape }}">
+              <!-- Category Image Column (Left in RTL) -->
+              <div class="ra-preview-col">
+                <a href="{{ cat_url }}" class="rat__cat-link" data-rat-cat-preview>
+                  {% if cat_img != blank %}
+                    <img src="{{ cat_img }}" alt="{{ cat_name | escape }}" loading="lazy">
+                  {% endif %}
                 </a>
-              {% endif %}
+              </div>
             </div>
-
           </div>
-        </div>
-      {% endfor %}
-    </div>
-
+        {% endfor %}
+      </div>
+    {% endif %}
   </div>
 </section>
 
@@ -130,84 +184,164 @@ document.addEventListener("DOMContentLoaded", function () {
   var root = document.querySelector(".RA_product_taps-{{ section.id }}");
   if (!root) return;
 
-  function initPanelPreview(panel) {
-    if (!panel) return;
-    var firstCard = panel.querySelector(".s-product-card-entry.active") || panel.querySelector(".s-product-card-entry");
-    if (!firstCard) return;
+  var productsUrl = root.getAttribute("data-products-url") || "";
+  var defaultCartUrl = root.getAttribute("data-cart-url") || "/api/checkout/cart";
+  var emptyLabel = root.getAttribute("data-empty-label") || "No products in this category yet";
+  var cartLabel = root.getAttribute("data-cart-label") || "Add to cart";
 
-    var imgSrc = firstCard.getAttribute("data-image-src");
-    var prodUrl = firstCard.getAttribute("data-product-url") || "#";
-    var imageDiv = panel.querySelector(".image");
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
 
-    if (imgSrc && prodUrl && imageDiv) {
-      imageDiv.innerHTML = '<a href="' + prodUrl + '" style="display: block; width: 100%; height: 100%;"><img src="' + imgSrc + '" style="width: 100%; height: 100%; object-fit: cover;" /></a>';
-      panel.querySelectorAll(".s-product-card-entry").forEach(function(el) { el.classList.remove("active"); });
-      firstCard.classList.add("active");
+  function stripHtml(html) {
+    var tmp = document.createElement("div");
+    tmp.innerHTML = html || "";
+    return (tmp.textContent || tmp.innerText || "").trim();
+  }
+
+  function initPanelSwiper(panel) {
+    if (!panel || typeof Swiper === "undefined") return;
+    var swiperEl = panel.querySelector("[data-rat-swiper]");
+    if (!swiperEl) return;
+    if (swiperEl.swiper) {
+      swiperEl.swiper.destroy(true, true);
+    }
+    var prevBtn = panel.querySelector("[data-rat-prev]");
+    var nextBtn = panel.querySelector("[data-rat-next]");
+    var slidesCount = swiperEl.querySelectorAll(".swiper-slide").length;
+    var navRow = panel.querySelector("[data-rat-nav]");
+    if (navRow) {
+      navRow.style.display = slidesCount > 1 ? "flex" : "none";
+    }
+    new Swiper(swiperEl, {
+      slidesPerView: 1,
+      spaceBetween: 16,
+      speed: 500,
+      navigation: {
+        prevEl: prevBtn,
+        nextEl: nextBtn
+      }
+    });
+  }
+
+  function buildProductHtml(p, idx) {
+    var pImg = (p.base_image && (p.base_image.medium_image_url || p.base_image.url)) || p.image || "";
+    var pUrl = p.url || p.url_key || "#";
+    var pName = escapeHtml(p.name || "");
+    var rawDesc = p.short_description_text || p.description_text || stripHtml(p.short_description || p.description || "");
+    var pDesc = escapeHtml(rawDesc);
+    var pPrice = escapeHtml(p.formatted_price || p.price || "");
+    var pCartUrl = (p.actions && p.actions.add_to_cart_url) || defaultCartUrl;
+    var pId = p.id || p.product_id || "";
+
+    return '<div class="rat__item" style="--ra-idx:' + idx + ';">'
+      + '<div class="rat__item-info">'
+      + '<h4 class="rat__item-title"><a href="' + escapeHtml(pUrl) + '">' + pName + '</a></h4>'
+      + (pDesc ? '<p class="rat__item-desc">' + pDesc + '</p>' : '')
+      + '<div class="rat__item-footer">'
+      + '<span class="rat__item-price">' + pPrice + '</span>'
+      + '<button type="button" class="rat__cart-btn" data-gl-action="quick-add" data-product-id="' + escapeHtml(pId) + '" data-add-to-cart-url="' + escapeHtml(pCartUrl) + '" aria-label="' + escapeHtml(cartLabel) + '">'
+      + '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+      + '<circle cx="9" cy="21" r="1"></circle>'
+      + '<circle cx="20" cy="21" r="1"></circle>'
+      + '<path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>'
+      + '</svg>'
+      + '</button>'
+      + '</div>'
+      + '</div>'
+      + '<a href="' + escapeHtml(pUrl) + '" class="rat__item-thumb">'
+      + (pImg ? '<img src="' + escapeHtml(pImg) + '" alt="' + pName + '" loading="lazy">' : '')
+      + '</a>'
+      + '</div>';
+  }
+
+  function renderProducts(panel, products) {
+    var container = panel.querySelector("[data-rat-products-container]");
+    if (!container) return;
+
+    if (!products || products.length === 0) {
+      container.innerHTML = '<div class="swiper-slide"><div class="rat__empty">' + escapeHtml(emptyLabel) + '</div></div>';
+      initPanelSwiper(panel);
+      return;
+    }
+
+    var slidesHtml = "";
+    for (var i = 0; i < products.length; i += 3) {
+      var chunk = products.slice(i, i + 3);
+      slidesHtml += '<div class="swiper-slide"><div class="rat__list">'
+        + chunk.map(function (p, j) { return buildProductHtml(p, i + j); }).join("")
+        + '</div></div>';
+    }
+    container.innerHTML = slidesHtml;
+    initPanelSwiper(panel);
+
+    // Fallback category image to first product image if category has no image
+    var catPreview = panel.querySelector("[data-rat-cat-preview]");
+    if (catPreview && !catPreview.querySelector("img") && products[0]) {
+      var firstImg = (products[0].base_image && (products[0].base_image.large_image_url || products[0].base_image.medium_image_url || products[0].base_image.url)) || products[0].image || "";
+      if (firstImg) {
+        catPreview.innerHTML = '<img src="' + escapeHtml(firstImg) + '" alt="' + escapeHtml(products[0].name || "") + '" loading="lazy">';
+      }
     }
   }
 
-  // Tabs Switching Listener
+  function loadPanelProducts(panel) {
+    if (!panel) return;
+    if (panel.getAttribute("data-loaded") === "true") {
+      initPanelSwiper(panel);
+      return;
+    }
+    var catId = parseInt(panel.getAttribute("data-category-id"), 10) || 0;
+    if (!catId || !productsUrl) {
+      renderProducts(panel, []);
+      panel.setAttribute("data-loaded", "true");
+      return;
+    }
+
+    panel.setAttribute("data-loaded", "true");
+    var sep = productsUrl.indexOf("?") !== -1 ? "&" : "?";
+    fetch(productsUrl + sep + "category_id=" + catId, {
+      headers: { "Accept": "application/json", "X-Requested-With": "XMLHttpRequest" }
+    })
+      .then(function (r) { return r.json(); })
+      .then(function (json) {
+        var list = (json.data && Array.isArray(json.data.data))
+          ? json.data.data
+          : (Array.isArray(json.data) ? json.data : []);
+        renderProducts(panel, list);
+      })
+      .catch(function () {
+        renderProducts(panel, []);
+      });
+  }
+
   var tabBtns = root.querySelectorAll(".ra-tab-btn");
   var tabPanels = root.querySelectorAll(".ra-tab-panel");
 
-  tabPanels.forEach(function(p, idx) {
-    if (idx === 0) {
-      p.classList.remove("hidden");
-      p.classList.add("block");
-      p.style.display = "block";
-      initPanelPreview(p);
-    } else {
-      p.classList.remove("block");
-      p.classList.add("hidden");
-      p.style.display = "none";
-    }
-  });
+  // Load initial active panel
+  var initialPanel = root.querySelector(".ra-tab-panel.is-active");
+  if (initialPanel) {
+    loadPanelProducts(initialPanel);
+  }
 
-  tabBtns.forEach(function(btn) {
-    btn.addEventListener("click", function() {
+  tabBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
       var targetId = this.getAttribute("data-target");
-      
-      tabBtns.forEach(function(b) { b.classList.remove("active"); });
-      tabPanels.forEach(function(p) { 
-        p.classList.remove("block");
-        p.classList.add("hidden"); 
-        p.style.display = "none";
-      });
+
+      tabBtns.forEach(function (b) { b.classList.remove("active"); });
+      tabPanels.forEach(function (p) { p.classList.remove("is-active"); });
 
       this.classList.add("active");
       var activePanel = root.querySelector("#" + targetId);
       if (activePanel) {
-        activePanel.classList.remove("hidden");
-        activePanel.classList.add("block");
-        activePanel.style.display = "block";
-        initPanelPreview(activePanel);
+        activePanel.classList.add("is-active");
+        loadPanelProducts(activePanel);
       }
     });
-  });
-
-  // Product Selection Listener inside panels (both desktop entries & mobile slider items)
-  root.addEventListener("click", function (e) {
-    var card = e.target.closest(".s-product-card-entry");
-    if (!card) return;
-
-    var imgSrc = card.getAttribute("data-image-src");
-    var prodUrl = card.getAttribute("data-product-url") || "#";
-
-    if (imgSrc && prodUrl) {
-      var panel = card.closest(".ra-tab-panel");
-      var imageDiv = panel ? panel.querySelector(".image") : null;
-      
-      if (imageDiv) {
-        imageDiv.innerHTML = '<a href="' + prodUrl + '" style="display: block; width: 100%; height: 100%;"><img src="' + imgSrc + '" style="width: 100%; height: 100%; object-fit: cover;" /></a>';
-      }
-
-      if (panel) {
-        panel.querySelectorAll(".s-product-card-entry").forEach(function(el) {
-          el.classList.remove("active");
-        });
-      }
-      card.classList.add("active");
-    }
   });
 });
 </script>
